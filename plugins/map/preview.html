@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- The Gallery picture for Map, laid out like a store screenshot: a wallpaper, a headline on the left, and Keytrail's
+     window panned off to the right with a route clicked and Map's view open under it, drawn by the plugin's own Leaflet and world map. Rendered to preview.png by
+     scripts/preview.mjs (1200 × 640 at 2x). Made-up data only: the picture is public. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 640px; overflow: hidden; position: relative; font: 13px/1.45 Inter, system-ui, sans-serif; color: #18181b;
+    background:
+      radial-gradient(900px 520px at 88% 112%, #9fd3d6 0%, rgba(159,211,214,0) 62%),
+      radial-gradient(760px 560px at 62% -18%, #cbe8ea 0%, rgba(203,232,234,0) 64%),
+      radial-gradient(640px 520px at 6% 96%, #b3d6e0 0%, rgba(179,214,224,0) 66%),
+      linear-gradient(160deg, #eef6f7 0%, #eef3f5 100%); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .copyblock { position: absolute; left: 64px; top: 0; bottom: 0; width: 340px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(40,30,80,.18)); }
+  .brand b { display: block; font: 600 15px Inter; }
+  .brand span { font-size: 12px; color: #52525b; }
+  h1 { margin: 0; font: 600 36px/1.1 Inter; letter-spacing: -0.03em; color: #111114; }
+  .sub { margin: 0; font-size: 15px; line-height: 1.5; color: #3f3f46; }
+
+  .win { position: absolute; left: 440px; top: 46px; width: 980px; height: 640px; background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 70px -20px rgba(40,30,80,.38), 0 10px 24px -12px rgba(0,0,0,.18); }
+  .title { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f4f4f1; border-bottom: 1px solid #e7e7e3; }
+  .light { width: 12px; height: 12px; border-radius: 50%; }
+  .tab { margin-left: 18px; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #fff; border: 1px solid #e4e4e7; border-radius: 7px; font-weight: 500; font-size: 12.5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .bar { height: 46px; border-bottom: 1px solid #e4e4e7; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .q { flex: 1; height: 28px; border: 1px solid #e4e4e7; border-radius: 7px; display: flex; align-items: center; padding: 0 10px; color: #a1a1aa; font-size: 12px; }
+  table { border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; font: 500 11px 'JetBrains Mono', monospace; color: #71717a; text-transform: uppercase; letter-spacing: .05em; padding: 9px 14px; border-bottom: 1px solid #e4e4e7; border-right: 1px solid #f0f0f1; background: #fafaf9; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f0f0f1; border-right: 1px solid #f0f0f1; white-space: nowrap; }
+  td.n { color: #3b6fd8; text-align: right; font-family: 'JetBrains Mono', monospace; }
+  td.tok { font-family: 'JetBrains Mono', monospace; color: #52525b; }
+  td.d { font-family: 'JetBrains Mono', monospace; }
+  tr.on td { background: #f4f7fd; }
+  td.picked { outline: 2px solid #18181b; outline-offset: -2px; background: #fff !important; color: #18181b; }
+
+  .card { position: absolute; width: 416px; background: #fff; border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 28px 60px -18px rgba(40,30,80,.42), 0 8px 18px -8px rgba(0,0,0,.18); }
+  .card::before { content: ''; position: absolute; top: -6px; left: var(--caret, 64px); width: 12px; height: 12px; background: #fff; transform: rotate(45deg);
+    box-shadow: -1px -1px 0 rgba(0,0,0,.09); }
+  .ph { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #ececea; }
+  .av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #c8b8e8, #e8a15a); }
+  .tabs { height: 36px; display: flex; gap: 16px; align-items: stretch; padding: 0 14px; border-bottom: 1px solid #ececea; font-size: 12.5px; }
+  .tabs span { display: flex; align-items: center; gap: 6px; border-bottom: 1.5px solid transparent; color: #a1a1aa; }
+  .tabs .on { border-color: #18181b; color: #18181b; font-weight: 500; }
+  .tabs img { width: 15px; height: 15px; }
+  .view { padding: 12px 16px 14px; }
+  .when { margin: 0 0 4px; font-size: 13.5px; font-weight: 500; }
+  h4 { margin: 12px 0 6px; font: 500 10.5px Inter; color: #a1a1aa; text-transform: uppercase; letter-spacing: .06em; }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 5px 12px; margin: 0; }
+  dt { color: #a1a1aa; }
+  dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+  .copy { margin-top: 12px; font-size: 12px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 4px 10px; display: inline-block; }
+  .step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: #18181b; box-shadow: 0 4px 12px rgba(40,30,80,.18); }
+  dd { white-space: nowrap; }
+  dd small { font: 400 11.5px Inter; color: #a1a1aa; margin-left: 6px; }
+  .tabs .gear { margin-left: auto; color: #a1a1aa; border: 0; }
+  .btns { display: flex; gap: 6px; margin-top: 12px; }
+  .btns .copy { margin-top: 0; }
+  td.picked { color: #18181b; }
+  #mini { height: 172px; border: 1px solid #e4e4e7; border-radius: 9px; overflow: hidden; background: #e6edf2; margin: 2px 0 10px; }
+  #mini .leaflet-control-attribution { font-size: 9px; background: transparent; color: #a1a1aa; }
+  #mini .leaflet-control-scale-line { background: rgba(255,255,255,.8); border-color: #a1a1aa; color: #52525b; font-size: 9.5px; }
+  td.hex { font-family: 'JetBrains Mono', monospace; color: #52525b; }
+</style>
+</head>
+<body>
+<div class="copyblock">
+  <div class="brand"><img src="icon.svg" alt=""><div><b>Map</b><span>Keytrail Gallery · value view</span></div></div>
+  <h1>See where a place<br>in your data is.</h1>
+  <p class="sub">Click a geometry, WKT or coordinates. Map draws it on a world map, with its length or area, and sends nothing anywhere.</p>
+</div>
+<div class="win">
+  <div class="title">
+    <span class="light" style="background:#ff5f57"></span><span class="light" style="background:#febc2e"></span><span class="light" style="background:#28c840"></span>
+    <span class="tab"><span class="dot" style="background:#2a9d8f"></span>routes</span>
+  </div>
+  <div class="bar"><span class="q mono">WHERE stops &lt; 4</span></div>
+  <table style="width:100%">
+    <thead><tr><th>id</th><th>name</th><th>route</th><th>stops</th></tr></thead>
+    <tbody>
+      <tr class="on"><td class="n">201</td><td>London–Paris</td><td class="hex picked">0102000020E610000002000000EBE2…</td><td class="n">3</td></tr>
+      <tr><td class="n">202</td><td>Lisbon–Madrid</td><td class="hex">0102000020E61000000200000065AA…</td><td class="n">1</td></tr>
+      <tr><td class="n">203</td><td>Berlin–Prague</td><td class="hex">0102000020E6100000020000008FC2…</td><td class="n">2</td></tr>
+      <tr><td class="n">204</td><td>Oslo–Stockholm</td><td class="hex">0102000020E610000002000000371A…</td><td class="n">1</td></tr>
+      <tr><td class="n">205</td><td>Rome–Naples</td><td class="hex">0102000020E6100000020000000378…</td><td class="n">4</td></tr>
+      <tr><td class="n">206</td><td>Dublin–Belfast</td><td class="hex">0102000020E6100000020000005F98…</td><td class="n">2</td></tr>
+      <tr><td class="n">207</td><td>Vienna–Budapest</td><td class="hex">0102000020E610000002000000AB3E…</td><td class="n">1</td></tr>
+      <tr><td class="n">208</td><td>Amsterdam–Brussels</td><td class="hex">0102000020E6100000020000002041…</td><td class="n">3</td></tr>
+      <tr><td class="n">209</td><td>Warsaw–Kraków</td><td class="hex">0102000020E610000002000000DE02…</td><td class="n">2</td></tr>
+      <tr><td class="n">210</td><td>Zürich–Milan</td><td class="hex">0102000020E610000002000000857C…</td><td class="n">1</td></tr>
+      <tr><td class="n">211</td><td>Athens–Patras</td><td class="hex">0102000020E6100000020000000AD7…</td><td class="n">2</td></tr>
+      <tr><td class="n">212</td><td>Helsinki–Tallinn</td><td class="hex">0102000020E6100000020000000091…</td><td class="n">5</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <div class="ph"><span class="av"></span><div><div class="mono" style="font-weight:500;font-size:13px">route</div><div style="color:#a1a1aa;font-size:11.5px">routes · London–Paris</div></div></div>
+  <div class="tabs"><span class="on"><img src="icon.svg" alt="">Map</span><span>Value</span><span class="gear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span></div>
+  <div class="view">
+    <p class="when">A line, 2 points.</p>
+    <div id="mini"></div>
+    <dl><dt>Length</dt><dd>344 km</dd><dt>Read as</dt><dd>PostGIS EWKB, SRID 4326</dd></dl>
+    <div class="btns"><span class="copy">Copy GeoJSON</span><span class="copy">Copy centre</span></div>
+  </div>
+</div>
+<!-- 1: click a place. 2: Map draws it. -->
+<span class="step" id="s1">1</span>
+<svg id="cursor" style="position:absolute" width="22" height="26" viewBox="0 0 22 26"><path d="M3 2 L3 21 L8 16 L11.5 24 L14.5 22.5 L11 15 L18 15 Z" fill="#18181b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<span class="step" id="s2">2</span>
+<script>window.L_DISABLE_3D = true</script>
+<script src="leaflet.js"></script>
+<script src="topojson.js"></script>
+<script src="world.js"></script>
+<script>
+  // Place the card and the marks from where the picked cell really is, so a font change can't move them off.
+  const cell = document.querySelector('td.picked').getBoundingClientRect()
+  const card = document.querySelector('.card')
+  const at = (el, x, y) => Object.assign(el.style, { left: x + 'px', top: y + 'px' })
+  at(card, Math.min(cell.left - 20, 1200 - 416 - 24), cell.bottom + 10)
+  const c = card.getBoundingClientRect()
+  card.style.setProperty('--caret', (cell.left + 40 - c.left) + 'px')
+  at(document.getElementById('s1'), cell.left - 12, cell.top - 14)
+  at(document.getElementById('cursor'), cell.left + 282, cell.top + cell.height / 2 - 4)
+  at(document.getElementById('s2'), c.right - 14, c.top - 12)
+  // The card's map, drawn by the plugin's own Leaflet and bundled world, as the view draws it.
+  const m = L.map('mini', { zoomControl: false, attributionControl: true, zoomAnimation: false, fadeAnimation: false, preferCanvas: true }).setView([50, 1], 5)
+  m.attributionControl.setPrefix(false).addAttribution('Natural Earth')
+  L.geoJSON(topojson.feature(KT_WORLD, KT_WORLD.objects.countries), { style: () => ({ color: '#b9c2c9', weight: 0.8, fillColor: '#fbfbf9', fillOpacity: 1 }) }).addTo(m)
+  const line = [[51.5074, -0.1278], [48.8566, 2.3522]]
+  L.polyline(line, { color: '#2f6b4f', weight: 3 }).addTo(m)
+  line.forEach((p) => L.circleMarker(p, { radius: 4.5, color: '#fff', weight: 2, fillColor: '#2f6b4f', fillOpacity: 1 }).addTo(m))
+  m.fitBounds(line, { padding: [34, 34], animate: false })
+  L.control.scale({ position: 'bottomright', imperial: false, maxWidth: 80 }).addTo(m)
+</script>
+</body>
+</html>

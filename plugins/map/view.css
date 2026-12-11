@@ -1,0 +1,18 @@
+main { padding: 12px 14px; }
+.when { margin: 0 0 10px; font-size: 13px; }
+.when b { font-weight: 500; }
+#kt-map { height: 240px; border: 1px solid var(--kt-line); border-radius: 10px; overflow: hidden; background: var(--kt-water); }
+.leaflet-container { font: inherit; background: var(--kt-water); }
+.leaflet-control-attribution { font-size: 10px; background: transparent !important; color: var(--kt-ink-3); }
+.leaflet-control-attribution a { color: inherit; }
+.leaflet-bar a { background: var(--kt-bg); color: var(--kt-ink); border-color: var(--kt-line); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; }
+dt { color: var(--kt-ink-3); white-space: nowrap; }
+dd { margin: 0; font-family: ui-monospace, "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+.note { margin: 10px 0 0; font-size: 12px; color: var(--kt-ink-2); }
+.row { display: flex; gap: 6px; margin-top: 12px; }
+button { font: inherit; font-size: 12px; border: 1px solid var(--kt-line); background: transparent; color: var(--kt-ink); border-radius: 7px; padding: 4px 10px; cursor: default; }
+#kt-map.kt-close { background-color: var(--kt-land); background-image: linear-gradient(var(--kt-grid) 1px, transparent 1px), linear-gradient(90deg, var(--kt-grid) 1px, transparent 1px); background-size: 32px 32px; }
+.kt-inset { width: 96px; height: 52px; border: 1px solid var(--kt-line); border-radius: 6px; overflow: hidden; background: var(--kt-water); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.kt-inset .leaflet-container, .kt-inset.leaflet-container { background: var(--kt-water); }
+.leaflet-control-scale-line { background: color-mix(in srgb, var(--kt-bg) 80%, transparent); border-color: var(--kt-ink-3); color: var(--kt-ink-2); font-size: 10px; }

@@ -1,0 +1,13 @@
+{
+  "summary": "Places in a cell, on a world map",
+  "description": "Opens a place in the value panel on a world map: PostGIS geometry and geography as stored (hex EWKB), WKT, GeoJSON, PostgreSQL points, and latitude, longitude pairs. It says what kind of shape it is, where its centre and bounds are, and how long or how big it is. The map is Natural Earth's, bundled in the plugin, so nothing about the place is sent anywhere; it has country outlines, not streets, and close up a shape sits on a grid with a scale bar and a small world map showing where it is.",
+  "for": [],
+  "license": "Apache-2.0",
+  "updated": "2026-12-11",
+  "whatsNew": "First version",
+  "howTo": [
+    "Open a table with a geometry, geography or coordinates column.",
+    "Click View value on a place: it opens as Map.",
+    "Use the sliders for latitude or longitude first, and kilometres or miles."
+  ]
+}
