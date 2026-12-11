@@ -1,0 +1,13 @@
+{
+  "summary": "Who a token is for, when it ends, what it claims",
+  "description": "Opens a token column in the value panel as who it's for, when it ends and what it claims. It can't check the signature: that needs the key, which it never sees.",
+  "for": [],
+  "license": "Apache-2.0",
+  "updated": "2026-12-11",
+  "whatsNew": "First version",
+  "howTo": [
+    "Open a table with a token column.",
+    "Click a token: it opens in the value panel as JWT.",
+    "The Value tab beside it shows the token as stored."
+  ]
+}

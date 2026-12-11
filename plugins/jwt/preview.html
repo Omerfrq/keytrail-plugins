@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- The Gallery picture for JWT, laid out like a store screenshot: a wallpaper, a headline on the left, and Keytrail's
+     window panned off to the right with a token clicked and JWT's view open under it. Rendered to preview.png by
+     scripts/preview.mjs (1200 × 640 at 2x). Made-up data only: the picture is public. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 640px; overflow: hidden; position: relative; font: 13px/1.45 Inter, system-ui, sans-serif; color: #18181b;
+    background:
+      radial-gradient(900px 520px at 88% 112%, #f2b48a 0%, rgba(242,180,138,0) 62%),
+      radial-gradient(760px 560px at 62% -18%, #b9c7f2 0%, rgba(185,199,242,0) 64%),
+      radial-gradient(640px 520px at 6% 96%, #c9b6ea 0%, rgba(201,182,234,0) 66%),
+      linear-gradient(160deg, #eef0f7 0%, #f3ece8 100%); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .copyblock { position: absolute; left: 64px; top: 0; bottom: 0; width: 340px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(40,30,80,.18)); }
+  .brand b { display: block; font: 600 15px Inter; }
+  .brand span { font-size: 12px; color: #52525b; }
+  h1 { margin: 0; font: 600 36px/1.1 Inter; letter-spacing: -0.03em; color: #111114; }
+  .sub { margin: 0; font-size: 15px; line-height: 1.5; color: #3f3f46; }
+
+  .win { position: absolute; left: 440px; top: 46px; width: 980px; height: 640px; background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 70px -20px rgba(40,30,80,.38), 0 10px 24px -12px rgba(0,0,0,.18); }
+  .title { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f4f4f1; border-bottom: 1px solid #e7e7e3; }
+  .light { width: 12px; height: 12px; border-radius: 50%; }
+  .tab { margin-left: 18px; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #fff; border: 1px solid #e4e4e7; border-radius: 7px; font-weight: 500; font-size: 12.5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .bar { height: 46px; border-bottom: 1px solid #e4e4e7; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .q { flex: 1; height: 28px; border: 1px solid #e4e4e7; border-radius: 7px; display: flex; align-items: center; padding: 0 10px; color: #a1a1aa; font-size: 12px; }
+  table { border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; font: 500 11px 'JetBrains Mono', monospace; color: #71717a; text-transform: uppercase; letter-spacing: .05em; padding: 9px 14px; border-bottom: 1px solid #e4e4e7; border-right: 1px solid #f0f0f1; background: #fafaf9; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f0f0f1; border-right: 1px solid #f0f0f1; white-space: nowrap; }
+  td.n { color: #3b6fd8; text-align: right; font-family: 'JetBrains Mono', monospace; }
+  td.tok { font-family: 'JetBrains Mono', monospace; color: #52525b; }
+  td.d { font-family: 'JetBrains Mono', monospace; }
+  tr.on td { background: #f4f7fd; }
+  td.picked { outline: 2px solid #18181b; outline-offset: -2px; background: #fff !important; color: #18181b; }
+
+  .card { position: absolute; width: 392px; background: #fff; border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 28px 60px -18px rgba(40,30,80,.42), 0 8px 18px -8px rgba(0,0,0,.18); }
+  .card::before { content: ''; position: absolute; top: -6px; left: 64px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg);
+    box-shadow: -1px -1px 0 rgba(0,0,0,.09); }
+  .ph { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #ececea; }
+  .av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #c8b8e8, #e8a15a); }
+  .tabs { height: 36px; display: flex; gap: 16px; align-items: stretch; padding: 0 14px; border-bottom: 1px solid #ececea; font-size: 12.5px; }
+  .tabs span { display: flex; align-items: center; gap: 6px; border-bottom: 1.5px solid transparent; color: #a1a1aa; }
+  .tabs .on { border-color: #18181b; color: #18181b; font-weight: 500; }
+  .tabs img { width: 15px; height: 15px; }
+  .view { padding: 12px 16px 14px; }
+  .when { margin: 0 0 4px; font-size: 13.5px; font-weight: 500; }
+  h4 { margin: 12px 0 6px; font: 500 10.5px Inter; color: #a1a1aa; text-transform: uppercase; letter-spacing: .06em; }
+  dl { display: grid; grid-template-columns: 84px 1fr; gap: 5px 12px; margin: 0; }
+  dt { color: #a1a1aa; }
+  dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+  .copy { margin-top: 12px; font-size: 12px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 4px 10px; display: inline-block; }
+  .step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: #18181b; box-shadow: 0 4px 12px rgba(40,30,80,.18); }
+</style>
+</head>
+<body>
+<div class="copyblock">
+  <div class="brand"><img src="icon.svg" alt=""><div><b>JWT</b><span>Keytrail Gallery · value view</span></div></div>
+  <h1>See what a token<br>says, at a glance.</h1>
+  <p class="sub">Click a token in any table. JWT opens it right there: who it's for, when it ends, and what it claims.</p>
+</div>
+
+<div class="win">
+  <div class="title">
+    <span class="light" style="background:#ff5f57"></span><span class="light" style="background:#febc2e"></span><span class="light" style="background:#28c840"></span>
+    <span class="tab"><span class="dot" style="background:#6b5bd6"></span>sessions</span>
+  </div>
+  <div class="bar"><span class="q mono">WHERE expires_at &gt; now()</span></div>
+  <table>
+    <thead><tr><th>id</th><th>user_id</th><th>token</th><th>created_at</th><th>expires_at</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="n">17</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxNyIs…</td><td class="d">2026-12-08 09:12</td><td class="d">2026-12-15 09:12</td></tr>
+      <tr class="on"><td class="n">2</td><td class="n">42</td><td class="tok picked">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiIs…</td><td class="d">2026-12-11 08:40</td><td class="d">2026-12-14 08:40</td></tr>
+      <tr><td class="n">3</td><td class="n">8</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4Iiwi…</td><td class="d">2026-12-11 10:03</td><td class="d">2026-12-18 10:03</td></tr>
+      <tr><td class="n">4</td><td class="n">23</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyMyIs…</td><td class="d">2026-12-11 11:27</td><td class="d">2026-12-18 11:27</td></tr>
+      <tr><td class="n">5</td><td class="n">61</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2MSIs…</td><td class="d">2026-12-11 12:55</td><td class="d">2026-12-18 12:55</td></tr>
+      <tr><td class="n">6</td><td class="n">9</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5Iiwi…</td><td class="d">2026-12-11 13:30</td><td class="d">2026-12-18 13:30</td></tr>
+      <tr><td class="n">7</td><td class="n">33</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIzMyIs…</td><td class="d">2026-12-11 14:02</td><td class="d">2026-12-18 14:02</td></tr>
+      <tr><td class="n">8</td><td class="n">5</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI1Iiwi…</td><td class="d">2026-12-11 15:18</td><td class="d">2026-12-18 15:18</td></tr>
+      <tr><td class="n">9</td><td class="n">48</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0OCIs…</td><td class="d">2026-12-11 16:44</td><td class="d">2026-12-18 16:44</td></tr>
+      <tr><td class="n">10</td><td class="n">12</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMiIs…</td><td class="d">2026-12-11 17:20</td><td class="d">2026-12-18 17:20</td></tr>
+      <tr><td class="n">11</td><td class="n">7</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwi…</td><td class="d">2026-12-11 18:05</td><td class="d">2026-12-18 18:05</td></tr>
+      <tr><td class="n">12</td><td class="n">90</td><td class="tok">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5MCIs…</td><td class="d">2026-12-11 19:41</td><td class="d">2026-12-18 19:41</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="ph"><span class="av"></span><div><div class="mono" style="font-weight:500;font-size:13px">token</div><div style="color:#a1a1aa;font-size:11.5px">sessions · row 2</div></div></div>
+  <div class="tabs"><span class="on"><img src="icon.svg" alt="">JWT</span><span>Value</span></div>
+  <div class="view">
+    <p class="when">Ends in 3 days.</p>
+    <h4>Claims</h4>
+    <dl><dt>Subject</dt><dd>42</dd><dt>name</dt><dd>Ada Lovelace</dd><dt>Issued</dt><dd>2026-12-11 08:40 UTC</dd><dt>Ends</dt><dd>2026-12-14 08:40 UTC</dd></dl>
+    <h4>Header</h4>
+    <dl><dt>Algorithm</dt><dd>HS256</dd><dt>Type</dt><dd>JWT</dd></dl>
+    <span class="copy">Copy claims as JSON</span>
+  </div>
+</div>
+
+<!-- 1: click a token. 2: JWT opens it. -->
+<span class="step" id="s1">1</span>
+<svg id="cursor" style="position:absolute" width="22" height="26" viewBox="0 0 22 26"><path d="M3 2 L3 21 L8 16 L11.5 24 L14.5 22.5 L11 15 L18 15 Z" fill="#18181b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<span class="step" id="s2">2</span>
+<script>
+  // Place the card and the marks from where the picked cell really is, so a font change can't move them off.
+  const cell = document.querySelector('td.picked').getBoundingClientRect()
+  const card = document.querySelector('.card')
+  const at = (el, x, y) => Object.assign(el.style, { left: x + 'px', top: y + 'px' })
+  at(card, cell.left + 40, cell.bottom + 10)
+  at(document.getElementById('s1'), cell.left - 12, cell.top - 14)
+  at(document.getElementById('cursor'), cell.left + 120, cell.top + cell.height / 2 - 4)
+  const c = card.getBoundingClientRect()
+  at(document.getElementById("s2"), c.right - 14, c.top - 12)
+</script>
+</body>
+</html>

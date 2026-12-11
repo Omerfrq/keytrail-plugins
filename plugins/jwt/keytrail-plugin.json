@@ -1,0 +1,16 @@
+{
+  "id": "keytrail.jwt",
+  "name": "JWT",
+  "version": "1.0.0",
+  "kind": "value-view",
+  "description": "Reads a JSON Web Token: who it's for, when it ends, and what it claims. The signature isn't checked.",
+  "shows": {
+    "columns": [
+      "*token*",
+      "*.jwt"
+    ],
+    "looksLike": "^eyJ[A-Za-z0-9_-]+\\.eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*$"
+  },
+  "entry": "view.html",
+  "internet": []
+}

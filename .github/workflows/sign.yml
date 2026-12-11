@@ -1,0 +1,28 @@
+# Builds and signs index.json whenever a plugin or the withdrawn list changes on main.
+# The private key is the GALLERY_SIGNING_KEY secret; it never leaves GitHub's runner.
+name: Sign the Gallery
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', 'withdrawn.json', 'scripts/**']
+  # Run by hand too: the first time, once the GALLERY_SIGNING_KEY secret is set.
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-index.mjs
+        env:
+          GALLERY_SIGNING_KEY: ${{ secrets.GALLERY_SIGNING_KEY }}
+      - run: |
+          git config user.name "keytrail-gallery"
+          git config user.email "gallery@keytrail.studio"
+          git add index.json index.json.sig
+          git diff --cached --quiet || git commit -m "Sign the Gallery index"
+          git push

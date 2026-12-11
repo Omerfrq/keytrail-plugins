@@ -1,0 +1,9 @@
+main { padding: 12px 14px; }
+h3 { margin: 14px 0 6px; font-size: 11px; font-weight: 500; color: var(--kt-ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+h3:first-child { margin-top: 0; }
+.when { margin: 0 0 4px; font-size: 13px; }
+.ended { color: var(--kt-ink-2); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+dt { color: var(--kt-ink-3); white-space: nowrap; }
+dd { margin: 0; font-family: ui-monospace, "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+button { margin-top: 12px; font: inherit; font-size: 12px; border: 1px solid var(--kt-line); background: transparent; color: var(--kt-ink); border-radius: 7px; padding: 4px 10px; cursor: default; }
