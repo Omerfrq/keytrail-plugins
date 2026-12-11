@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "e900d50731a78425749633c28a08983da1fb8d85",
-  "updated": "2026-12-11T18:42:47.428Z",
+  "commit": "9f76d60db15cc4885d82e476fe346769b3b48a41",
+  "updated": "2026-12-11T19:15:08.960Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
@@ -48,10 +48,10 @@
     {
       "id": "keytrail.timestamps",
       "name": "Timestamps",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "kind": "value-view",
       "summary": "Times stored as numbers, read as dates",
-      "description": "Opens a time in the value panel as your time, UTC and how long ago. It reads numbers of seconds, milliseconds, microseconds or nanoseconds since 1970 (as many apps and BigQuery store them) by how many digits they have, and dates written out, with or without a time zone.",
+      "description": "Opens a time in the value panel as your time, UTC and how long ago. It reads numbers of seconds, milliseconds, microseconds or nanoseconds since 1970 (as many apps and BigQuery store them) by how many digits they have, and dates written out, with or without a time zone. Choose a 12- or 24-hour clock, or follow this computer.",
       "for": [],
       "internet": [],
       "shows": {
@@ -73,7 +73,7 @@
       },
       "updated": "2026-12-11",
       "license": "Apache-2.0",
-      "whatsNew": "First version",
+      "whatsNew": "Choose a 12- or 24-hour clock (AM / PM shown on 12-hour) from the sliders in the value panel or Settings → Plugins.",
       "howTo": [
         "Open a table with a time column, like created_at or expires.",
         "Click View value on a time: it opens as Timestamps.",
@@ -81,7 +81,7 @@
       ],
       "preview": {
         "file": "preview.png",
-        "sha256": "1248f3096039cd5925681dd9e3e1291c3ae3b035d14eee3e72cabb80bdbf845a"
+        "sha256": "e6b5c852dc336e8439f9dd3c2da33083424c3a9eea3114f8c35e60ab350a4d9f"
       },
       "icon": {
         "file": "icon.svg",
@@ -90,12 +90,12 @@
       "source": "https://github.com/Omerfrq/keytrail-plugins/tree/main/plugins/timestamps",
       "path": "plugins/timestamps",
       "files": {
-        "keytrail-plugin.json": "701d8833044e3b7b8d9d63b637ac39bf0d13fc5bf36727a48251d19c59e0a1e8",
+        "keytrail-plugin.json": "e711eb49a20d99456b29b7cd8f08b5fe83ae4731f5e01d8f667559eea9a5f7f8",
         "view.css": "849ba89c2f5550ae6c0e9f36b7674fb20b6c980c07cc2695f0e13e83e2be91ca",
         "view.html": "b561b4c503e713aa7d1d6a87c1854b2457d874eb842989b9d4f6de2669a93aab",
-        "view.js": "7fb01a93af02cb79b8a3b136ec75cf8b7402e176dcfba6f62f1cd51f5e5fa339"
+        "view.js": "80fd71d92e86ed6275bd2d88bbff52528862a4c2e6ec7980ec1160be954a21ca"
       },
-      "size": 7354
+      "size": 8410
     }
   ],
   "withdrawn": []
