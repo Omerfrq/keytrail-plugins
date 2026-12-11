@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "9f76d60db15cc4885d82e476fe346769b3b48a41",
-  "updated": "2026-12-11T19:15:08.960Z",
+  "commit": "ab922994fa41a4d15e409cbf608144499743d28c",
+  "updated": "2026-12-11T19:19:05.559Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
@@ -30,6 +30,10 @@
       "preview": {
         "file": "preview.png",
         "sha256": "5a54d3e9a838a9ace9e9bf004f4c0cdeba09e7aec4c41e9888da4a440eb32333"
+      },
+      "picture": {
+        "file": "preview.webp",
+        "sha256": "6f63921cac34bf2683e7796b6fff061fe1b0255ae1a67e2068a206cd5af9b588"
       },
       "icon": {
         "file": "icon.svg",
@@ -82,6 +86,10 @@
       "preview": {
         "file": "preview.png",
         "sha256": "e6b5c852dc336e8439f9dd3c2da33083424c3a9eea3114f8c35e60ab350a4d9f"
+      },
+      "picture": {
+        "file": "preview.webp",
+        "sha256": "3f4f68091f38f56022bf9a598e052310f870950383d9c9acaba59e58d949b435"
       },
       "icon": {
         "file": "icon.svg",
