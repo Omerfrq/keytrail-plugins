@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "ab922994fa41a4d15e409cbf608144499743d28c",
-  "updated": "2026-12-11T19:19:05.559Z",
+  "commit": "a93d552ce4c402858106754424058debf29df074",
+  "updated": "2026-12-11T22:53:05.207Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
@@ -48,6 +48,70 @@
         "view.js": "4944144c0e3876ef6807badb2e3a66e195d4bdd9160a436918baaf9172e0b0c1"
       },
       "size": 3812
+    },
+    {
+      "id": "keytrail.map",
+      "name": "Map",
+      "version": "1.0.0",
+      "kind": "value-view",
+      "summary": "Places in a cell, on a world map",
+      "description": "Opens a place in the value panel on a world map: PostGIS geometry and geography as stored (hex EWKB), WKT, GeoJSON, PostgreSQL points, and latitude, longitude pairs. It says what kind of shape it is, where its centre and bounds are, and how long or how big it is. The map is Natural Earth's, bundled in the plugin, so nothing about the place is sent anywhere; it has country outlines, not streets, and close up a shape sits on a grid with a scale bar and a small world map showing where it is.",
+      "for": [],
+      "internet": [],
+      "shows": {
+        "columns": [
+          "*geom*",
+          "*geog*",
+          "*coordinates*",
+          "*coords*",
+          "*latlng*",
+          "*lat_lng*",
+          "*latlon*",
+          "*lat_lon*",
+          "*lnglat*",
+          "*lng_lat*",
+          "*geojson*",
+          "*wkt*",
+          "*boundary*",
+          "*polygon*"
+        ],
+        "looksLike": "^(?:SRID=\\d+;)?\\s*(?:POINT|LINESTRING|POLYGON|MULTIPOINT|MULTILINESTRING|MULTIPOLYGON|GEOMETRYCOLLECTION)\\s*(?:ZM|Z|M)?\\s*\\(|^01(?:0[1-7])0000(?:20|A0|60|E0|00)[0-9A-Fa-f]{32,}$|^\\{\\s*\"type\"\\s*:\\s*\"(?:Point|MultiPoint|LineString|MultiLineString|Polygon|MultiPolygon|GeometryCollection|Feature|FeatureCollection)\"|^\\(?\\s*-?\\d{1,2}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}\\s*\\)?$"
+      },
+      "updated": "2026-12-11",
+      "license": "Apache-2.0",
+      "whatsNew": "First version",
+      "howTo": [
+        "Open a table with a geometry, geography or coordinates column.",
+        "Click View value on a place: it opens as Map.",
+        "Use the sliders for latitude or longitude first, and kilometres or miles."
+      ],
+      "preview": {
+        "file": "preview.png",
+        "sha256": "6f8d277a2eab8b1776c33754389a9d7a1f2cf5e350123732b490a49394dc443c"
+      },
+      "picture": {
+        "file": "preview.webp",
+        "sha256": "9d76d29ddf39465a2a2fba13c94505e3fb572fe5a3ee5bde25913fe0ec602d47"
+      },
+      "icon": {
+        "file": "icon.svg",
+        "sha256": "ef123d71027cd9808c8f1f355fa7afb184bb7175117f994101d3624c77da5c21"
+      },
+      "source": "https://github.com/Omerfrq/keytrail-plugins/tree/main/plugins/map",
+      "path": "plugins/map",
+      "files": {
+        "LICENSES.txt": "bd4e340d9a1af67964b4ca68c64ddaed5b30fe26f9738088d5a7ce25e74146ff",
+        "keytrail-plugin.json": "88f1b9cf776694f2749df025a950f4bce626cf40ca51977c85b15bb73dba0103",
+        "leaflet.css": "5e1085004f5071246f5054851313e20c49c02ed8f0e6bdfe5cc3bfcad1ff89bd",
+        "leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+        "setup.js": "288d248f2858d0b88dd5b13ed58aca98abeacc984a9bb45ce0c0d2d43c77d081",
+        "topojson.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
+        "view.css": "cfb9b02f19c44a72a0094cf8767b17d279bb051073ab76e04ae62e0731930ae6",
+        "view.html": "7ac380875774f3bf149073913ff46b20e54c654377647e9609e9e15a268ccfa1",
+        "view.js": "ad6010d29ae21fc8588c13be5890a7cdf99d388bdee39babd5267ad027ae594e",
+        "world.js": "01cee712bf12c3ae0a069b0cfaa4adc7d565944ec042ee9180fcd1a261a1520a"
+      },
+      "size": 305826
     },
     {
       "id": "keytrail.timestamps",
