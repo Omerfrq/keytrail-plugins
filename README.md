@@ -13,7 +13,8 @@ plugins/<name>/
   listing.json           summary, description, for (connection kinds), license, updated, whatsNew, keytrail (min version),
                          howTo (two or three short steps shown as "How to use it")
   preview.html           a still of the plugin in use, made-up data only (the picture is public)
-  preview.png            preview.html drawn by scripts/preview.mjs; shown at the top of the listing
+  preview.webp           preview.html drawn by scripts/preview.mjs; shown at the top of the listing
+  preview.png            the same picture for Keytrail 1.2.0, which shows only PNGs
   icon.svg               its mark, square (64 × 64 view box), shown in the Gallery's lists and on the listing;
                          an SVG is drawn as a picture, so scripts in it never run (icon.png works too)
   view.html, …           the plugin's files

@@ -3,7 +3,8 @@
 //   GALLERY_SIGNING_KEY=<base64 PKCS#8 Ed25519 key> GITHUB_SHA=<commit> node scripts/build-index.mjs
 //
 // Each plugin folder holds its keytrail-plugin.json, its files, and listing.json (summary, description, for, license,
-// updated, whatsNew, howTo) and, if it has them, preview.png (the picture on its listing) and icon.svg / icon.png (its mark). The index lists every file with its sha-256 and names the commit to read them from, so what
+// updated, whatsNew, howTo) and, if it has them, preview.webp (the picture on its listing; preview.png beside it for Keytrail 1.2.0, which shows
+// only PNGs) and icon.svg / icon.png (its mark). The index lists every file with its sha-256 and names the commit to read them from, so what
 // Keytrail downloads is exactly what was signed. index.json.sig is an Ed25519 signature over index.json's bytes.
 
 import { createHash, createPrivateKey, sign } from 'node:crypto'
@@ -11,9 +12,9 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// listing.json, the listing's picture (preview.png, drawn from preview.html) and its icon (icon.svg or icon.png) aren't
-// plugin files.
-const SKIP = new Set(['listing.json', 'preview.html', 'preview.png', 'icon.svg', 'icon.png'])
+// listing.json, the listing's picture (preview.webp / preview.png, drawn from preview.html) and its icon (icon.svg or
+// icon.png) aren't plugin files.
+const SKIP = new Set(['listing.json', 'preview.html', 'preview.png', 'preview.webp', 'icon.svg', 'icon.png'])
 
 const asset = (dir, names) => {
   const file = names.find((n) => existsSync(path.join(dir, n)))
@@ -63,6 +64,7 @@ export function buildIndex(root, { commit, updated = new Date().toISOString() })
       whatsNew: listing.whatsNew,
       howTo: listing.howTo ?? [],
       preview: asset(dir, ['preview.png']),
+      picture: asset(dir, ['preview.webp']),
       icon: asset(dir, ['icon.svg', 'icon.png']),
       source: `https://github.com/Omerfrq/keytrail-plugins/tree/main/plugins/${folder}`,
       path: `plugins/${folder}`,
