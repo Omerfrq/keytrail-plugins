@@ -1,0 +1,14 @@
+{
+  "summary": "Every row on show, on a world map",
+  "description": "Adds Map view beside Table and JSON in a database tab: every row on show goes on a world map, placed by a PostGIS geometry or geography column, WKT, GeoJSON, a \"lat, lng\" column, or a latitude and a longitude column. Close places are grouped with their counts and split as you zoom in; a click on a point shows its row, and Show row picks it in the table. It follows the query bar, so a filter narrows the map. The map is Natural Earth's, bundled in the plugin, so nothing about your rows is sent anywhere.",
+  "for": [],
+  "keytrail": "1.3.0",
+  "license": "Apache-2.0",
+  "updated": "2026-12-11",
+  "whatsNew": "First version",
+  "howTo": [
+    "Open a table with a geometry, coordinates, or latitude and longitude columns.",
+    "Click Map view at the top right, beside Table and JSON.",
+    "Click a point to see its row, then Show row to pick it in the table."
+  ]
+}

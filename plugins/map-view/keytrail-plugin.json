@@ -1,0 +1,72 @@
+{
+  "id": "keytrail.map-view",
+  "name": "Map view",
+  "version": "1.0.0",
+  "kind": "result-view",
+  "description": "Puts every row on show on a world map, beside Table and JSON: PostGIS geometry and geography, WKT, GeoJSON, a \"lat, lng\" column, or a latitude and a longitude column. Close places are grouped with their counts. The map is bundled, so nothing is sent anywhere.",
+  "shows": {
+    "columns": [
+      "*geom*",
+      "*geog*",
+      "*coordinates*",
+      "*coords*",
+      "*latlng*",
+      "*lat_lng*",
+      "*latlon*",
+      "*lat_lon*",
+      "*lnglat*",
+      "*lng_lat*",
+      "*geojson*",
+      "*wkt*",
+      "*boundary*",
+      "*polygon*",
+      "lat",
+      "latitude",
+      "*_lat",
+      "*_latitude",
+      "location",
+      "*_location",
+      "geo",
+      "*_point"
+    ],
+    "looksLike": "^(?:SRID=\\d+;)?\\s*(?:POINT|LINESTRING|POLYGON|MULTIPOINT|MULTILINESTRING|MULTIPOLYGON|GEOMETRYCOLLECTION)\\s*(?:ZM|Z|M)?\\s*\\(|^01(?:0[1-7])0000(?:20|A0|60|E0|00)[0-9A-Fa-f]{32,}$|^\\{\\s*\"type\"\\s*:\\s*\"(?:Point|MultiPoint|LineString|MultiLineString|Polygon|MultiPolygon|GeometryCollection|Feature|FeatureCollection)\"|^\\(?\\s*-?\\d{1,2}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}\\s*\\)?$"
+  },
+  "entry": "view.html",
+  "internet": [],
+  "settings": [
+    {
+      "id": "draw",
+      "label": "Draw rows as",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Points, grouped if many"
+        },
+        {
+          "value": "points",
+          "label": "Points"
+        },
+        {
+          "value": "groups",
+          "label": "Groups with counts"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "order",
+      "label": "Two numbers",
+      "options": [
+        {
+          "value": "lat-first",
+          "label": "Latitude first"
+        },
+        {
+          "value": "lng-first",
+          "label": "Longitude first"
+        }
+      ],
+      "default": "lat-first"
+    }
+  ]
+}

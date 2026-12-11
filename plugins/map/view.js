@@ -333,7 +333,29 @@ const cssVar = (name, fallback) => getComputedStyle(document.documentElement).ge
 // Past this zoom the 1:110m world is too coarse to trust (a coast becomes a triangle): close up, the shape sits on a plain
 // grid with a scale bar, and a small world map in the corner says where it is.
 const CLOSE = 6
-const worldTopo = () => topojson.feature(window.KT_WORLD, window.KT_WORLD.objects.countries)
+// world.js keeps countries that cross the date line (Russia, Fiji) in plain degrees, jumping from 180 to -180: drawn as
+// is, those edges run the long way round and cross the whole map. Each ring is made continuous instead.
+function unwrapRings(fc) {
+  const ring = (r) => {
+    let prev
+    return r.map(([x, y]) => {
+      if (prev !== undefined) {
+        while (x - prev > 180) x -= 360
+        while (x - prev < -180) x += 360
+      }
+      prev = x
+      return [x, y]
+    })
+  }
+  for (const f of fc.features) {
+    const g = f.geometry
+    if (!g) continue
+    if (g.type === 'Polygon') g.coordinates = g.coordinates.map(ring)
+    if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map((p) => p.map(ring))
+  }
+  return fc
+}
+const worldTopo = () => unwrapRings(topojson.feature(window.KT_WORLD, window.KT_WORLD.objects.countries))
 
 const makeInset = () =>
   new (L.Control.extend({

@@ -4,7 +4,7 @@
   "for": [],
   "license": "Apache-2.0",
   "updated": "2026-12-11",
-  "whatsNew": "First version",
+  "whatsNew": "Countries that cross the date line (Russia, Fiji) no longer draw a line across the whole map.",
   "howTo": [
     "Open a table with a geometry, geography or coordinates column.",
     "Click View value on a place: it opens as Map.",

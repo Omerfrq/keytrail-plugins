@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Map view's mark: a keycap (white key, lit core) holding a folded map with places on it, the biggest group lit. -->
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f1ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6" width="56" height="54" rx="14" fill="#d9d9d3"/>
+  <rect x="4" y="4" width="56" height="52" rx="14" fill="url(#face)" stroke="#d4d4cf" stroke-width="1"/>
+  <path d="M13 18 L24 14 L40 18 L51 14 L51 42 L40 46 L24 42 L13 46 Z M24 14 L24 42 M40 18 L40 46" fill="none" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="30" r="6" fill="#2a9d8f"/>
+  <circle cx="18.5" cy="35" r="2.4" fill="#3f3f46"/>
+  <circle cx="45.5" cy="25" r="2.4" fill="#3f3f46"/>
+</svg>

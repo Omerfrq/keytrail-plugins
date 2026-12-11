@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- The Gallery picture for Map view, laid out like a store screenshot: a wallpaper, a headline on the left, and
+     Keytrail's window panned off to the right with a table switched to Map view: its rows grouped on the plugin's own
+     Leaflet and bundled world map, one point open. Rendered to preview.webp / preview.png by scripts/preview.mjs
+     (1200 × 640 at 2x). Made-up data only: the picture is public. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 640px; overflow: hidden; position: relative; font: 13px/1.45 Inter, system-ui, sans-serif; color: #18181b;
+    background:
+      radial-gradient(900px 520px at 88% 112%, #9fd3d6 0%, rgba(159,211,214,0) 62%),
+      radial-gradient(760px 560px at 62% -18%, #cbe8ea 0%, rgba(203,232,234,0) 64%),
+      radial-gradient(640px 520px at 6% 96%, #b3d6e0 0%, rgba(179,214,224,0) 66%),
+      linear-gradient(160deg, #eef6f7 0%, #eef3f5 100%); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .copyblock { position: absolute; left: 64px; top: 0; bottom: 0; width: 340px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(40,30,80,.18)); }
+  .brand b { display: block; font: 600 15px Inter; }
+  .brand span { font-size: 12px; color: #52525b; }
+  h1 { margin: 0; font: 600 36px/1.1 Inter; letter-spacing: -0.03em; color: #111114; }
+  .sub { margin: 0; font-size: 15px; line-height: 1.5; color: #3f3f46; }
+
+  .win { position: absolute; left: 440px; top: 46px; width: 800px; height: 640px; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 70px -20px rgba(40,30,80,.38), 0 10px 24px -12px rgba(0,0,0,.18); }
+  .title { height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f4f4f1; border-bottom: 1px solid #e7e7e3; }
+  .light { width: 12px; height: 12px; border-radius: 50%; }
+  .tab { margin-left: 18px; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #fff; border: 1px solid #e4e4e7; border-radius: 7px; font-weight: 500; font-size: 12.5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .switch { margin-left: auto; margin-right: 34px; display: flex; gap: 2px; padding: 2px; background: #ebebe7; border-radius: 8px; }
+  .switch span { height: 26px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 6px; color: #a1a1aa; min-width: 30px; font-size: 12px; }
+  .switch .on { background: #fff; color: #18181b; font-weight: 500; padding: 0 10px; box-shadow: 0 1px 2px rgba(0,0,0,.08); white-space: nowrap; }
+  .switch img { width: 15px; height: 15px; }
+  .bar { height: 46px; flex: none; border-bottom: 1px solid #e4e4e7; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .q { flex: 1; height: 28px; border: 1px solid #e4e4e7; border-radius: 7px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; color: #18181b; white-space: nowrap; }
+  .q .k { color: #a1a1aa; margin-right: 10px; }
+  .q .s { color: #2f6b4f; }
+  .find { height: 28px; padding: 0 12px; border-radius: 7px; background: #2f6b4f; color: #fff; display: flex; align-items: center; font-weight: 500; font-size: 12px; }
+  .words { height: 34px; flex: none; display: flex; align-items: center; padding: 0 16px; font-size: 12px; color: #52525b; border-bottom: 1px solid #e4e4e7; white-space: nowrap; }
+  .words .fit { margin-left: auto; margin-right: 40px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 2px 10px; color: #18181b; }
+  #map { flex: 1; background: #e6edf2; }
+  .leaflet-container { font: inherit; background: #e6edf2; }
+  .leaflet-control-attribution { font-size: 10px; background: transparent !important; color: #a1a1aa; }
+  .group { display: grid; place-items: center; border-radius: 50%; background: rgba(47,107,79,.86); border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(47,107,79,.2); color: #fff; font: 600 11px/1 Inter; }
+
+  .card { position: absolute; z-index: 800; width: 228px; background: #fff; border-radius: 12px; padding: 12px 14px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 28px 60px -18px rgba(40,30,80,.42), 0 8px 18px -8px rgba(0,0,0,.18); }
+  .card::after { content: ''; position: absolute; bottom: -6px; left: calc(50% - 6px); width: 12px; height: 12px; background: #fff; transform: rotate(45deg); box-shadow: 1px 1px 0 rgba(0,0,0,.09); }
+  .card b { display: block; font-weight: 500; font-size: 13.5px; margin-bottom: 6px; }
+  .card dl { display: grid; grid-template-columns: max-content auto; gap: 3px 12px; margin: 0 0 10px; }
+  .card dt { color: #a1a1aa; font-size: 12px; }
+  .card dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; white-space: nowrap; }
+  .card .btn { display: inline-block; font-size: 12px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 3px 10px; }
+  .step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: #18181b; box-shadow: 0 4px 12px rgba(40,30,80,.18); z-index: 900; }
+  #cursor { z-index: 901; }
+</style>
+</head>
+<body>
+<div class="copyblock">
+  <div class="brand"><img src="icon.svg" alt=""><div><b>Map view</b><span>Keytrail Gallery · result view</span></div></div>
+  <h1>Every row in your<br>table, on a map.</h1>
+  <p class="sub">Switch a table with places in it to Map view. Its rows are grouped where they are, a click shows one, and nothing is sent anywhere.</p>
+</div>
+<div class="win">
+  <div class="title">
+    <span class="light" style="background:#ff5f57"></span><span class="light" style="background:#febc2e"></span><span class="light" style="background:#28c840"></span>
+    <span class="tab"><span class="dot" style="background:#2a9d8f"></span>deliveries</span>
+    <span class="switch">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></svg></span>
+      <span class="on" id="mv"><img src="icon.svg" alt="">Map view</span>
+    </span>
+  </div>
+  <div class="bar"><span class="q mono"><span class="k">WHERE</span>status =&nbsp;<span class="s">'delivered'</span></span><span class="find">Find</span></div>
+  <div class="words">3,412 of 3,480 rows on the map · 68 with no place<span class="fit">Fit all</span></div>
+  <div id="map"></div>
+</div>
+<div class="card" id="card">
+  <b>Ada Lovelace</b>
+  <dl><dt>city</dt><dd>Lisbon</dd><dt>status</dt><dd>delivered</dd><dt>amount</dt><dd>84.20</dd><dt>delivered_at</dt><dd>2026-12-09 14:12</dd></dl>
+  <span class="btn">Show row</span>
+</div>
+<span class="step" id="s1">1</span>
+<svg id="cursor" style="position:absolute" width="22" height="26" viewBox="0 0 22 26"><path d="M3 2 L3 21 L8 16 L11.5 24 L14.5 22.5 L11 15 L18 15 Z" fill="#18181b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<span class="step" id="s2">2</span>
+<script>window.L_DISABLE_3D = true</script>
+<script src="leaflet.js"></script>
+<script src="topojson.js"></script>
+<script src="world.js"></script>
+<script>
+  const m = L.map('map', { zoomControl: true, attributionControl: true, zoomAnimation: false, fadeAnimation: false, preferCanvas: true, zoomSnap: 0.25 }).setView([47.5, 7], 4)
+  m.attributionControl.setPrefix(false).addAttribution('Natural Earth')
+  L.geoJSON(topojson.feature(KT_WORLD, KT_WORLD.objects.countries), { style: () => ({ color: '#b9c2c9', weight: 0.8, fillColor: '#fbfbf9', fillOpacity: 1 }) }).addTo(m)
+  // Groups as Map view draws them (made-up counts), and a few single places.
+  const groups = [[51.5, -0.12, 612], [48.86, 2.35, 388], [52.52, 13.4, 341], [40.42, -3.7, 296], [41.9, 12.5, 254], [52.37, 4.9, 187], [59.33, 18.07, 96], [52.23, 21.01, 164], [53.35, -6.26, 118], [45.46, 9.19, 203], [50.08, 14.44, 91], [47.5, 19.04, 77], [55.68, 12.57, 102], [37.98, 23.73, 66]]
+  for (const [a, b, n] of groups) {
+    const s = Math.round(Math.min(44, 22 + Math.sqrt(n) * 1.1))
+    L.marker([a, b], { icon: L.divIcon({ className: 'group', html: n.toLocaleString('en-US'), iconSize: [s, s] }) }).addTo(m)
+  }
+  const singles = [[38.72, -9.14], [43.3, 5.37], [60.17, 24.94], [57.7, 11.97], [46.2, 6.14], [43.26, -2.93], [39.47, -0.38], [44.43, 26.1], [62.0, 10.5]]
+  for (const p of singles) L.circleMarker(p, { radius: 5, color: '#fff', weight: 1, fillColor: '#2f6b4f', fillOpacity: 0.9 }).addTo(m)
+  // Lisbon's point is open: the card sits above it.
+  const at = (el, x, y) => Object.assign(el.style, { left: x + 'px', top: y + 'px' })
+  const box = document.getElementById('map').getBoundingClientRect()
+  const p = m.latLngToContainerPoint([38.72, -9.14])
+  const card = document.getElementById('card')
+  const c0 = card.getBoundingClientRect()
+  at(card, box.left + p.x - c0.width / 2, box.top + p.y - c0.height - 14)
+  const c = card.getBoundingClientRect()
+  const mv = document.getElementById('mv').getBoundingClientRect()
+  at(document.getElementById('s1'), mv.left - 14, mv.top - 14)
+  at(document.getElementById('cursor'), mv.left + mv.width * 0.5, mv.bottom - 6)
+  at(document.getElementById('s2'), c.right - 14, c.top - 12)
+</script>
+</body>
+</html>

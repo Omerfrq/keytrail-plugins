@@ -1,7 +1,7 @@
 {
   "id": "keytrail.map",
   "name": "Map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "value-view",
   "description": "Puts a place on a world map: PostGIS geometry (as stored, hex EWKB), WKT, GeoJSON or a latitude and longitude. The map is bundled, so nothing is sent anywhere.",
   "shows": {
