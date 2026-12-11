@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Timestamps' mark: a keycap (white key, lit core) holding a clock, the time since twelve lit. -->
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f1ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6" width="56" height="54" rx="14" fill="#d9d9d3"/>
+  <rect x="4" y="4" width="56" height="52" rx="14" fill="url(#face)" stroke="#d4d4cf" stroke-width="1"/>
+  <path d="M32 30 L32 16 A14 14 0 0 1 44.12 37 Z" fill="#e0607e"/>
+  <circle cx="32" cy="30" r="14" fill="none" stroke="#3f3f46" stroke-width="2.6"/>
+  <path d="M32 21 L32 30 L39 34" fill="none" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

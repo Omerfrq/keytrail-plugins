@@ -1,0 +1,13 @@
+{
+  "summary": "Times stored as numbers, read as dates",
+  "description": "Opens a time in the value panel as your time, UTC and how long ago. It reads numbers of seconds, milliseconds, microseconds or nanoseconds since 1970 (as many apps and BigQuery store them) by how many digits they have, and dates written out, with or without a time zone.",
+  "for": [],
+  "license": "Apache-2.0",
+  "updated": "2026-12-11",
+  "whatsNew": "First version",
+  "howTo": [
+    "Open a table with a time column, like created_at or expires.",
+    "Click View value on a time: it opens as Timestamps.",
+    "Copy it as an ISO date or as Unix seconds, for a filter or a message."
+  ]
+}

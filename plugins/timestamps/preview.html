@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- The Gallery picture for Timestamps, laid out like a store screenshot: a wallpaper, a headline on the left, and Keytrail's
+     window panned off to the right with a time clicked and Timestamps' view open under it. Rendered to preview.png by
+     scripts/preview.mjs (1200 × 640 at 2x). Made-up data only: the picture is public. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 640px; overflow: hidden; position: relative; font: 13px/1.45 Inter, system-ui, sans-serif; color: #18181b;
+    background:
+      radial-gradient(900px 520px at 88% 112%, #f2b3c2 0%, rgba(242,179,194,0) 62%),
+      radial-gradient(760px 560px at 62% -18%, #f7d6dd 0%, rgba(247,214,221,0) 64%),
+      radial-gradient(640px 520px at 6% 96%, #e8bfd8 0%, rgba(232,191,216,0) 66%),
+      linear-gradient(160deg, #f7eff2 0%, #f3edf2 100%); }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .copyblock { position: absolute; left: 64px; top: 0; bottom: 0; width: 340px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(40,30,80,.18)); }
+  .brand b { display: block; font: 600 15px Inter; }
+  .brand span { font-size: 12px; color: #52525b; }
+  h1 { margin: 0; font: 600 36px/1.1 Inter; letter-spacing: -0.03em; color: #111114; }
+  .sub { margin: 0; font-size: 15px; line-height: 1.5; color: #3f3f46; }
+
+  .win { position: absolute; left: 440px; top: 46px; width: 980px; height: 640px; background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 70px -20px rgba(40,30,80,.38), 0 10px 24px -12px rgba(0,0,0,.18); }
+  .title { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f4f4f1; border-bottom: 1px solid #e7e7e3; }
+  .light { width: 12px; height: 12px; border-radius: 50%; }
+  .tab { margin-left: 18px; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #fff; border: 1px solid #e4e4e7; border-radius: 7px; font-weight: 500; font-size: 12.5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .bar { height: 46px; border-bottom: 1px solid #e4e4e7; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .q { flex: 1; height: 28px; border: 1px solid #e4e4e7; border-radius: 7px; display: flex; align-items: center; padding: 0 10px; color: #a1a1aa; font-size: 12px; }
+  table { border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; font: 500 11px 'JetBrains Mono', monospace; color: #71717a; text-transform: uppercase; letter-spacing: .05em; padding: 9px 14px; border-bottom: 1px solid #e4e4e7; border-right: 1px solid #f0f0f1; background: #fafaf9; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f0f0f1; border-right: 1px solid #f0f0f1; white-space: nowrap; }
+  td.n { color: #3b6fd8; text-align: right; font-family: 'JetBrains Mono', monospace; }
+  td.tok { font-family: 'JetBrains Mono', monospace; color: #52525b; }
+  td.d { font-family: 'JetBrains Mono', monospace; }
+  tr.on td { background: #f4f7fd; }
+  td.picked { outline: 2px solid #18181b; outline-offset: -2px; background: #fff !important; color: #18181b; }
+
+  .card { position: absolute; width: 392px; background: #fff; border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 28px 60px -18px rgba(40,30,80,.42), 0 8px 18px -8px rgba(0,0,0,.18); }
+  .card::before { content: ''; position: absolute; top: -6px; left: var(--caret, 64px); width: 12px; height: 12px; background: #fff; transform: rotate(45deg);
+    box-shadow: -1px -1px 0 rgba(0,0,0,.09); }
+  .ph { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #ececea; }
+  .av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #c8b8e8, #e8a15a); }
+  .tabs { height: 36px; display: flex; gap: 16px; align-items: stretch; padding: 0 14px; border-bottom: 1px solid #ececea; font-size: 12.5px; }
+  .tabs span { display: flex; align-items: center; gap: 6px; border-bottom: 1.5px solid transparent; color: #a1a1aa; }
+  .tabs .on { border-color: #18181b; color: #18181b; font-weight: 500; }
+  .tabs img { width: 15px; height: 15px; }
+  .view { padding: 12px 16px 14px; }
+  .when { margin: 0 0 4px; font-size: 13.5px; font-weight: 500; }
+  h4 { margin: 12px 0 6px; font: 500 10.5px Inter; color: #a1a1aa; text-transform: uppercase; letter-spacing: .06em; }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 5px 12px; margin: 0; }
+  dt { color: #a1a1aa; }
+  dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+  .copy { margin-top: 12px; font-size: 12px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 4px 10px; display: inline-block; }
+  .step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: #18181b; box-shadow: 0 4px 12px rgba(40,30,80,.18); }
+  dd small { font: 400 11.5px Inter; color: #a1a1aa; margin-left: 6px; }
+  .btns { display: flex; gap: 6px; margin-top: 12px; }
+  .btns .copy { margin-top: 0; }
+  td.picked { color: #18181b; }
+</style>
+</head>
+<body>
+<div class="copyblock">
+  <div class="brand"><img src="icon.svg" alt=""><div><b>Timestamps</b><span>Keytrail Gallery · value view</span></div></div>
+  <h1>Read times stored<br>as plain numbers.</h1>
+  <p class="sub">Click a time in any table. Timestamps shows it in your time zone and in UTC, and how long ago it was.</p>
+</div>
+<div class="win">
+  <div class="title">
+    <span class="light" style="background:#ff5f57"></span><span class="light" style="background:#febc2e"></span><span class="light" style="background:#28c840"></span>
+    <span class="tab"><span class="dot" style="background:#d9577a"></span>events</span>
+  </div>
+  <div class="bar"><span class="q mono">WHERE kind = 'signup'</span></div>
+  <table style="width:100%">
+    <thead><tr><th>id</th><th>created_at</th><th>kind</th><th>user_id</th><th>expires_at</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1040</td><td class="n">1796827980123</td><td>signup</td><td class="n">17</td><td class="n">1799419980</td></tr>
+      <tr class="on"><td class="n">1041</td><td class="n picked">1796830200123</td><td>login</td><td class="n">42</td><td class="n">1799422200</td></tr>
+      <tr><td class="n">1042</td><td class="n">1796832420123</td><td>purchase</td><td class="n">8</td><td class="n">1799424420</td></tr>
+      <tr><td class="n">1043</td><td class="n">1796834640123</td><td>login</td><td class="n">23</td><td class="n">1799426640</td></tr>
+      <tr><td class="n">1044</td><td class="n">1796836860123</td><td>refund</td><td class="n">61</td><td class="n">1799428860</td></tr>
+      <tr><td class="n">1045</td><td class="n">1796839080123</td><td>login</td><td class="n">9</td><td class="n">1799431080</td></tr>
+      <tr><td class="n">1046</td><td class="n">1796841300123</td><td>signup</td><td class="n">33</td><td class="n">1799433300</td></tr>
+      <tr><td class="n">1047</td><td class="n">1796843520123</td><td>purchase</td><td class="n">5</td><td class="n">1799435520</td></tr>
+      <tr><td class="n">1048</td><td class="n">1796845740123</td><td>login</td><td class="n">48</td><td class="n">1799437740</td></tr>
+      <tr><td class="n">1049</td><td class="n">1796847960123</td><td>login</td><td class="n">12</td><td class="n">1799439960</td></tr>
+      <tr><td class="n">1050</td><td class="n">1796850180123</td><td>purchase</td><td class="n">7</td><td class="n">1799442180</td></tr>
+      <tr><td class="n">1051</td><td class="n">1796852400123</td><td>signup</td><td class="n">90</td><td class="n">1799444400</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <div class="ph"><span class="av"></span><div><div class="mono" style="font-weight:500;font-size:13px">created_at</div><div style="color:#a1a1aa;font-size:11.5px">events · row 2</div></div></div>
+  <div class="tabs"><span class="on"><img src="icon.svg" alt="">Timestamps</span><span>Value</span></div>
+  <div class="view">
+    <p class="when">2 days ago, on a Wednesday.</p>
+    <dl style="margin-top:10px"><dt>Your time</dt><dd>Wed 9 Dec 2026 10:30:00<small>New York</small></dd><dt>UTC</dt><dd>Wed 9 Dec 2026 15:30:00</dd><dt>ISO 8601</dt><dd>2026-12-09T15:30:00.123Z</dd><dt>Unix seconds</dt><dd>1796830200</dd><dt>Read as</dt><dd>milliseconds since 1970</dd></dl>
+    <div class="btns"><span class="copy">Copy ISO 8601</span><span class="copy">Copy Unix seconds</span></div>
+  </div>
+</div>
+<!-- 1: click a time. 2: Timestamps reads it. -->
+<span class="step" id="s1">1</span>
+<svg id="cursor" style="position:absolute" width="22" height="26" viewBox="0 0 22 26"><path d="M3 2 L3 21 L8 16 L11.5 24 L14.5 22.5 L11 15 L18 15 Z" fill="#18181b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<span class="step" id="s2">2</span>
+<script>
+  // Place the card and the marks from where the picked cell really is, so a font change can't move them off.
+  const cell = document.querySelector('td.picked').getBoundingClientRect()
+  const card = document.querySelector('.card')
+  const at = (el, x, y) => Object.assign(el.style, { left: x + 'px', top: y + 'px' })
+  at(card, Math.min(cell.left + 10, 1200 - 392 - 24), cell.bottom + 10)
+  const c = card.getBoundingClientRect()
+  card.style.setProperty('--caret', (cell.left + 30 - c.left) + 'px')
+  at(document.getElementById('s1'), cell.left - 12, cell.top - 14)
+  at(document.getElementById('cursor'), cell.left + 34, cell.top + cell.height / 2 - 4)
+  at(document.getElementById('s2'), c.right - 14, c.top - 12)
+</script>
+</body>
+</html>
