@@ -377,46 +377,101 @@ function closeUp() {
   if (!close && !map.hasLayer(world)) world.addTo(map).bringToBack()
 }
 
-function card(i) {
-  const { data, label, skip } = state
-  const row = data.rows[i]
-  const box = document.createElement('div')
-  box.className = 'card'
-  const h = document.createElement('b')
-  h.textContent = row[label] === null || row[label] === '' ? `Row ${i + 1}` : String(row[label]).slice(0, 80)
-  box.append(h)
-  const dl = document.createElement('dl')
-  let shown = 0
-  data.columns.forEach((c, k) => {
-    if (shown >= 5 || k === label || skip.includes(c.name)) return
-    const v = row[k]
-    if (v !== null && v.length > 60) return
-    const dt = document.createElement('dt')
-    dt.textContent = c.name
-    const dd = document.createElement('dd')
-    dd.textContent = v === null ? 'null' : v
-    if (v === null) dd.className = 'null'
-    dl.append(dt, dd)
-    shown++
-  })
-  box.append(dl)
-  const btn = document.createElement('button')
-  btn.textContent = 'Show row'
-  btn.title = 'Pick this row in the table'
-  btn.onclick = () => keytrail.showRow(i)
-  box.append(btn)
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag)
+  if (cls) n.className = cls
+  if (text !== undefined) n.textContent = text
+  return n
+}
+const titleOf = (i) => {
+  const v = state.data.rows[i][state.label]
+  return v === null || v === '' ? `Row ${fmt(i + 1)}` : String(v).slice(0, 80)
+}
+// A second, short detail for the hover tip and the card's header: a column like city or status, not an id or the place.
+function detailColumn(data, label, skip) {
+  const top = data.rows.slice(0, 50)
+  return data.columns.findIndex(
+    (c, k) =>
+      k !== label &&
+      !skip.includes(c.name) &&
+      !/(^|_)id$|^uuid$/i.test(c.name) &&
+      (c.type === 'text' || !c.type) &&
+      top.some((r) => r[k]) &&
+      top.every((r) => r[k] === null || r[k].length <= 32),
+  )
+}
+const ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+const COPY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
+
+function tipHtml(i) {
+  const box = el('div', 'tip')
+  box.append(el('b', '', titleOf(i)))
+  const d = state.detail >= 0 ? state.data.rows[i][state.detail] : null
+  if (d) box.append(el('span', '', d))
   return box
 }
 
+/** The card a click opens: the row's name and where it is, up to six short fields, then its place and Show row. */
+function card(p) {
+  const { data, label, skip, detail } = state
+  const i = p.i
+  const row = data.rows[i]
+  const box = el('div', 'card')
+  const head = el('div', 'head')
+  head.append(el('span', 'mark'))
+  const words = el('div', 'words')
+  words.append(el('b', '', titleOf(i)))
+  words.append(el('span', '', [data.table, detail >= 0 && row[detail] ? row[detail] : null, `row ${fmt(i + 1)}`].filter(Boolean).join(' · ')))
+  head.append(words)
+  box.append(head)
+  const dl = el('dl')
+  let shown = 0
+  data.columns.forEach((c, k) => {
+    if (shown >= 6 || k === label || k === detail || skip.includes(c.name)) return
+    const v = row[k]
+    if (v !== null && v.length > 48) return
+    const line = el('div', 'line')
+    line.append(el('dt', '', c.name))
+    const dd = el('dd', v === null ? 'null' : /^-?\d+(\.\d+)?$/.test(v) ? 'num' : '', v === null ? 'null' : v)
+    dd.title = v === null ? 'NULL' : v
+    line.append(dd)
+    dl.append(line)
+    shown++
+  })
+  if (shown) box.append(dl)
+  const foot = el('div', 'foot')
+  const where = `${p.at[0].toFixed(4)}, ${p.at[1].toFixed(4)}`
+  const copy = el('button', 'where')
+  copy.innerHTML = `<span>${where}</span>${COPY}`
+  copy.title = p.point ? 'Copy the latitude and longitude' : 'Copy the centre’s latitude and longitude'
+  copy.onclick = () => {
+    keytrail.copy(where)
+    copy.classList.add('done')
+    copy.querySelector('span').textContent = 'Copied'
+    setTimeout(() => {
+      copy.classList.remove('done')
+      copy.querySelector('span').textContent = where
+    }, 1400)
+  }
+  const show = el('button', 'show')
+  show.innerHTML = `Show row ${ARROW}`
+  show.title = 'Show this row in the table'
+  show.onclick = () => keytrail.showRow(i)
+  foot.append(copy, show)
+  box.append(foot)
+  return box
+}
+
+const TIP = { direction: 'top', offset: [0, -6], className: 'kt-tip', opacity: 1 }
+const POP = { maxWidth: 300, minWidth: 248, closeButton: false, className: 'kt-pop', offset: [0, -4], autoPanPadding: [24, 24] }
+
 function drawPlaces() {
+  map.off('popupopen popupclose')
+  map.on('popupopen', (e) => e.popup._source && e.popup._source.closeTooltip && e.popup._source.closeTooltip())
   if (layer) layer.remove()
   layer = L.layerGroup().addTo(map)
   const accent = cssVar('--kt-accent', '#2f6b4f')
   const { placed, grouped, data, label } = state
-  const tip = (i) => {
-    const v = data.rows[i][label]
-    return v === null || v === '' ? `Row ${i + 1}` : String(v).slice(0, 60)
-  }
   if (!grouped) {
     const r = placed.length > 2000 ? 3.5 : 5
     for (const p of placed) {
@@ -424,8 +479,8 @@ function drawPlaces() {
         p.point
           ? L.circleMarker(p.at, { radius: r, color: '#ffffff', weight: 1, fillColor: accent, fillOpacity: 0.9 })
           : L.geoJSON(p.geometry, { style: { color: accent, weight: 2, fillColor: accent, fillOpacity: 0.14 }, pointToLayer: (_f, at) => L.circleMarker(at, { radius: r, color: '#ffffff', weight: 1, fillColor: accent, fillOpacity: 0.9 }) })
-      one.bindTooltip(tip(p.i), { direction: 'top', offset: [0, -4] })
-      one.bindPopup(() => card(p.i), { maxWidth: 280, closeButton: false })
+      one.bindTooltip(() => tipHtml(p.i), TIP)
+      one.bindPopup(() => card(p), POP)
       one.addTo(layer)
     }
     return
@@ -463,8 +518,8 @@ function drawPlaces() {
     if (b.n === 1) {
       const p = b.items[0]
       L.circleMarker(p.at, { radius: 5, color: '#ffffff', weight: 1, fillColor: accent, fillOpacity: 0.9 })
-        .bindTooltip(tip(p.i), { direction: 'top', offset: [0, -4] })
-        .bindPopup(() => card(p.i), { maxWidth: 280, closeButton: false })
+        .bindTooltip(() => tipHtml(p.i), TIP)
+        .bindPopup(() => card(p), POP)
         .addTo(layer)
       continue
     }
@@ -473,7 +528,11 @@ function drawPlaces() {
       icon: L.divIcon({ className: 'group', html: `<span>${b.n > 9999 ? `${Math.round(b.n / 1000)}k` : fmt(b.n)}</span>`, iconSize: [size, size] }),
       keyboard: false,
     })
-      .bindTooltip(`${fmt(b.n)} rows here. Click to zoom in.`, { direction: 'top', offset: [0, -size / 2] })
+      .bindTooltip(() => {
+        const t = el('div', 'tip')
+        t.append(el('b', '', `${fmt(b.n)} rows`), el('span', '', 'Click to zoom in'))
+        return t
+      }, { ...TIP, offset: [0, -size / 2 - 2] })
       .on('click', () => {
         const lats = b.items.map((p) => p.at[0])
         const lngs = b.items.map((p) => p.at[1])
@@ -550,7 +609,8 @@ function render(data) {
   })
   const draw = settings.draw || 'auto'
   const skip = src.label.split(', ')
-  state = { data, placed, label: labelColumn(data, skip), skip, grouped: draw === 'groups' || (draw === 'auto' && placed.length > AUTO_GROUP && placed.every((p) => p.point)) }
+  const lab = labelColumn(data, skip)
+  state = { data, placed, label: lab, detail: detailColumn(data, lab, skip), skip, grouped: draw === 'groups' || (draw === 'auto' && placed.length > AUTO_GROUP && placed.every((p) => p.point)) }
 
   const parts = [`${fmt(placed.length)} of ${fmt(data.rows.length)} rows on the map`]
   if (data.total > data.rows.length) parts[0] = `${fmt(placed.length)} of the first ${fmt(data.rows.length)} rows on the map`
