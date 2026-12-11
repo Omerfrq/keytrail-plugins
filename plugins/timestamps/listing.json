@@ -1,10 +1,10 @@
 {
   "summary": "Times stored as numbers, read as dates",
-  "description": "Opens a time in the value panel as your time, UTC and how long ago. It reads numbers of seconds, milliseconds, microseconds or nanoseconds since 1970 (as many apps and BigQuery store them) by how many digits they have, and dates written out, with or without a time zone.",
+  "description": "Opens a time in the value panel as your time, UTC and how long ago. It reads numbers of seconds, milliseconds, microseconds or nanoseconds since 1970 (as many apps and BigQuery store them) by how many digits they have, and dates written out, with or without a time zone. Choose a 12- or 24-hour clock, or follow this computer.",
   "for": [],
   "license": "Apache-2.0",
   "updated": "2026-12-11",
-  "whatsNew": "First version",
+  "whatsNew": "Choose a 12- or 24-hour clock (AM / PM shown on 12-hour) from the sliders in the value panel or Settings \u2192 Plugins.",
   "howTo": [
     "Open a table with a time column, like created_at or expires.",
     "Click View value on a time: it opens as Timestamps.",

@@ -41,7 +41,7 @@
   tr.on td { background: #f4f7fd; }
   td.picked { outline: 2px solid #18181b; outline-offset: -2px; background: #fff !important; color: #18181b; }
 
-  .card { position: absolute; width: 392px; background: #fff; border-radius: 12px;
+  .card { position: absolute; width: 416px; background: #fff; border-radius: 12px;
     box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 28px 60px -18px rgba(40,30,80,.42), 0 8px 18px -8px rgba(0,0,0,.18); }
   .card::before { content: ''; position: absolute; top: -6px; left: var(--caret, 64px); width: 12px; height: 12px; background: #fff; transform: rotate(45deg);
     box-shadow: -1px -1px 0 rgba(0,0,0,.09); }
@@ -59,7 +59,9 @@
   dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
   .copy { margin-top: 12px; font-size: 12px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 4px 10px; display: inline-block; }
   .step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: #18181b; box-shadow: 0 4px 12px rgba(40,30,80,.18); }
+  dd { white-space: nowrap; }
   dd small { font: 400 11.5px Inter; color: #a1a1aa; margin-left: 6px; }
+  .tabs .gear { margin-left: auto; color: #a1a1aa; border: 0; }
   .btns { display: flex; gap: 6px; margin-top: 12px; }
   .btns .copy { margin-top: 0; }
   td.picked { color: #18181b; }
@@ -97,10 +99,10 @@
 </div>
 <div class="card">
   <div class="ph"><span class="av"></span><div><div class="mono" style="font-weight:500;font-size:13px">created_at</div><div style="color:#a1a1aa;font-size:11.5px">events · row 2</div></div></div>
-  <div class="tabs"><span class="on"><img src="icon.svg" alt="">Timestamps</span><span>Value</span></div>
+  <div class="tabs"><span class="on"><img src="icon.svg" alt="">Timestamps</span><span>Value</span><span class="gear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span></div>
   <div class="view">
     <p class="when">2 days ago, on a Wednesday.</p>
-    <dl style="margin-top:10px"><dt>Your time</dt><dd>Wed 9 Dec 2026 10:30:00<small>New York</small></dd><dt>UTC</dt><dd>Wed 9 Dec 2026 15:30:00</dd><dt>ISO 8601</dt><dd>2026-12-09T15:30:00.123Z</dd><dt>Unix seconds</dt><dd>1796830200</dd><dt>Read as</dt><dd>milliseconds since 1970</dd></dl>
+    <dl style="margin-top:10px"><dt>Your time</dt><dd>Wed 9 Dec 2026 10:30:00 AM<small>New York</small></dd><dt>UTC</dt><dd>Wed 9 Dec 2026 3:30:00 PM</dd><dt>ISO 8601</dt><dd>2026-12-09T15:30:00.123Z</dd><dt>Unix seconds</dt><dd>1796830200</dd><dt>Read as</dt><dd>milliseconds since 1970</dd></dl>
     <div class="btns"><span class="copy">Copy ISO 8601</span><span class="copy">Copy Unix seconds</span></div>
   </div>
 </div>
@@ -113,7 +115,7 @@
   const cell = document.querySelector('td.picked').getBoundingClientRect()
   const card = document.querySelector('.card')
   const at = (el, x, y) => Object.assign(el.style, { left: x + 'px', top: y + 'px' })
-  at(card, Math.min(cell.left + 10, 1200 - 392 - 24), cell.bottom + 10)
+  at(card, Math.min(cell.left + 10, 1200 - 416 - 24), cell.bottom + 10)
   const c = card.getBoundingClientRect()
   card.style.setProperty('--caret', (cell.left + 30 - c.left) + 'px')
   at(document.getElementById('s1'), cell.left - 12, cell.top - 14)

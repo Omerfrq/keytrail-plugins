@@ -39,11 +39,20 @@ function read(raw) {
 }
 
 const here = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your time zone'
-const fmt = (ms, timeZone, withTime = true) =>
-  new Intl.DateTimeFormat('en-GB', {
-    timeZone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
-    ...(withTime ? { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' } : {}),
-  }).format(ms).replace(/,/g, '')
+
+// The Clock setting: 12h / 24h, or auto = how this computer writes times (its locale's hour cycle).
+let clock = 'auto'
+const twelve = () =>
+  clock === '12h' ? true : clock === '24h' ? false : /h1[12]/.test(new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle || '')
+
+const fmt = (ms, timeZone, withTime = true) => {
+  const day = new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(ms).replace(/,/g, '')
+  if (!withTime) return day
+  const time = twelve()
+    ? new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }).format(ms)
+    : new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(ms)
+  return `${day} ${time}`
+}
 
 function ago(ms, dateOnly) {
   const diff = ms - Date.now()
@@ -121,8 +130,9 @@ function render(t) {
   root.append(row)
 }
 
-keytrail.onValue(({ value }) => {
+keytrail.onValue(({ value, settings }) => {
   clearInterval(timer)
+  clock = (settings && settings.clock) || 'auto'
   if (value === null || value === undefined || String(value).trim() === '') return keytrail.show.problem('This cell is empty, so there’s no time to read.')
   const t = read(String(value))
   if (typeof t === 'string') return keytrail.show.problem(t)
