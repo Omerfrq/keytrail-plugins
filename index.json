@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "commit": "08bbef62b276224ffb633951021570f6c01d9a24",
+  "updated": "2026-12-11T17:31:44.730Z",
+  "plugins": [
+    {
+      "id": "keytrail.jwt",
+      "name": "JWT",
+      "version": "1.0.0",
+      "kind": "value-view",
+      "summary": "Who a token is for, when it ends, what it claims",
+      "description": "Opens a token column in the value panel as who it's for, when it ends and what it claims. It can't check the signature: that needs the key, which it never sees.",
+      "for": [],
+      "internet": [],
+      "shows": {
+        "columns": [
+          "*token*",
+          "*.jwt"
+        ],
+        "looksLike": "^eyJ[A-Za-z0-9_-]+\\.eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*$"
+      },
+      "updated": "2026-12-11",
+      "license": "Apache-2.0",
+      "whatsNew": "First version",
+      "howTo": [
+        "Open a table with a token column.",
+        "Click a token: it opens in the value panel as JWT.",
+        "The Value tab beside it shows the token as stored."
+      ],
+      "preview": {
+        "file": "preview.png",
+        "sha256": "5a54d3e9a838a9ace9e9bf004f4c0cdeba09e7aec4c41e9888da4a440eb32333"
+      },
+      "icon": {
+        "file": "icon.svg",
+        "sha256": "f4114f80b7359def44b716bc42aef81376f08fc404d94e496f13c618b2c4f8d0"
+      },
+      "source": "https://github.com/Omerfrq/keytrail-plugins/tree/main/plugins/jwt",
+      "path": "plugins/jwt",
+      "files": {
+        "keytrail-plugin.json": "1c1de00e3dfd3f76b6ce160b39f59acb75e898a52e8ef7cd1875066933dee8ae",
+        "view.css": "176ca80eae6cf5cf941cd453ce2aa22b120665ba514ae5adc7d23779b15044e7",
+        "view.html": "b561b4c503e713aa7d1d6a87c1854b2457d874eb842989b9d4f6de2669a93aab",
+        "view.js": "4944144c0e3876ef6807badb2e3a66e195d4bdd9160a436918baaf9172e0b0c1"
+      },
+      "size": 3812
+    }
+  ],
+  "withdrawn": []
+}
