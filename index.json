@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "ccc44cf09c07cf36b00360e1eead652e207f72a6",
-  "updated": "2026-12-11T17:40:44.115Z",
+  "commit": "e900d50731a78425749633c28a08983da1fb8d85",
+  "updated": "2026-12-11T18:42:47.428Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
@@ -44,6 +44,58 @@
         "view.js": "4944144c0e3876ef6807badb2e3a66e195d4bdd9160a436918baaf9172e0b0c1"
       },
       "size": 3812
+    },
+    {
+      "id": "keytrail.timestamps",
+      "name": "Timestamps",
+      "version": "1.0.0",
+      "kind": "value-view",
+      "summary": "Times stored as numbers, read as dates",
+      "description": "Opens a time in the value panel as your time, UTC and how long ago. It reads numbers of seconds, milliseconds, microseconds or nanoseconds since 1970 (as many apps and BigQuery store them) by how many digits they have, and dates written out, with or without a time zone.",
+      "for": [],
+      "internet": [],
+      "shows": {
+        "columns": [
+          "*_at",
+          "*_ts",
+          "ts",
+          "*timestamp*",
+          "*_time",
+          "*epoch*",
+          "expires*",
+          "*expiry*",
+          "*_until"
+        ],
+        "looksLike": "^(9\\d{11}|[1-3]\\d{12}|40\\d{11}|9\\d{14}|[1-3]\\d{15}|40\\d{14})$",
+        "types": [
+          "date"
+        ]
+      },
+      "updated": "2026-12-11",
+      "license": "Apache-2.0",
+      "whatsNew": "First version",
+      "howTo": [
+        "Open a table with a time column, like created_at or expires.",
+        "Click View value on a time: it opens as Timestamps.",
+        "Copy it as an ISO date or as Unix seconds, for a filter or a message."
+      ],
+      "preview": {
+        "file": "preview.png",
+        "sha256": "1248f3096039cd5925681dd9e3e1291c3ae3b035d14eee3e72cabb80bdbf845a"
+      },
+      "icon": {
+        "file": "icon.svg",
+        "sha256": "4874f519fdd302e7e5056566dcf818054dbfc8a1dd9728e4fe376c2c529f4d8a"
+      },
+      "source": "https://github.com/Omerfrq/keytrail-plugins/tree/main/plugins/timestamps",
+      "path": "plugins/timestamps",
+      "files": {
+        "keytrail-plugin.json": "701d8833044e3b7b8d9d63b637ac39bf0d13fc5bf36727a48251d19c59e0a1e8",
+        "view.css": "849ba89c2f5550ae6c0e9f36b7674fb20b6c980c07cc2695f0e13e83e2be91ca",
+        "view.html": "b561b4c503e713aa7d1d6a87c1854b2457d874eb842989b9d4f6de2669a93aab",
+        "view.js": "7fb01a93af02cb79b8a3b136ec75cf8b7402e176dcfba6f62f1cd51f5e5fa339"
+      },
+      "size": 7354
     }
   ],
   "withdrawn": []
