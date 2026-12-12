@@ -45,7 +45,10 @@
   #map { flex: 1; background: #e6edf2; }
   .leaflet-container { font: inherit; background: #e6edf2; }
   .leaflet-control-attribution { font-size: 10px; background: transparent !important; color: #a1a1aa; }
-  .group { display: grid; place-items: center; border-radius: 50%; background: rgba(47,107,79,.86); border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(47,107,79,.2); color: #fff; font: 600 11px/1 Inter; }
+  .group-icon { display: grid; place-items: center; background: none; border: 0; }
+  .group-icon .halo { position: absolute; inset: 0; border-radius: 50%; background: rgba(47,107,79,.14); box-shadow: inset 0 0 0 1px rgba(47,107,79,.18); }
+  .group-icon .core { position: relative; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #59896f, #2f6b4f 72%); border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22), 0 0 0 .5px rgba(0,0,0,.08); color: #fff; font: 600 11px/1 Inter; font-variant-numeric: tabular-nums; }
+  .group-icon.s2 .core, .group-icon.s3 .core { font-size: 12px; }
 
   .card { position: absolute; z-index: 800; width: 264px; background: #fff; border-radius: 12px; border: 1px solid #e4e4e7;
     box-shadow: 0 18px 40px -12px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.06); }
@@ -106,8 +109,9 @@
   // Groups as Map view draws them (made-up counts), and a few single places.
   const groups = [[51.5, -0.12, 612], [48.86, 2.35, 388], [52.52, 13.4, 341], [40.42, -3.7, 296], [41.9, 12.5, 254], [52.37, 4.9, 187], [59.33, 18.07, 96], [52.23, 21.01, 164], [53.35, -6.26, 118], [45.46, 9.19, 203], [50.08, 14.44, 91], [47.5, 19.04, 77], [55.68, 12.57, 102], [37.98, 23.73, 66]]
   for (const [a, b, n] of groups) {
-    const s = Math.round(Math.min(44, 22 + Math.sqrt(n) * 1.1))
-    L.marker([a, b], { icon: L.divIcon({ className: 'group', html: n.toLocaleString('en-US'), iconSize: [s, s] }) }).addTo(m)
+    const step = n < 10 ? 0 : n < 100 ? 1 : n < 1000 ? 2 : 3
+    const core = [26, 30, 36, 42][step]
+    L.marker([a, b], { icon: L.divIcon({ className: `group-icon s${step}`, html: `<span class="halo"></span><span class="core" style="width:${core}px;height:${core}px">${n}</span>`, iconSize: [core + 14, core + 14] }) }).addTo(m)
   }
   const singles = [[38.72, -9.14], [43.3, 5.37], [60.17, 24.94], [57.7, 11.97], [46.2, 6.14], [43.26, -2.93], [39.47, -0.38], [44.43, 26.1], [62.0, 10.5]]
   for (const p of singles) L.circleMarker(p, { radius: 5, color: '#fff', weight: 1, fillColor: '#2f6b4f', fillOpacity: 0.9 }).addTo(m)

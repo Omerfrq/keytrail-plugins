@@ -465,6 +465,27 @@ function card(p) {
 const TIP = { direction: 'top', offset: [0, -6], className: 'kt-tip', opacity: 1 }
 const POP = { maxWidth: 300, minWidth: 248, closeButton: false, className: 'kt-pop', offset: [0, -4], autoPanPadding: [24, 24] }
 
+const compact = (n) => (n < 1000 ? String(n) : n < 10000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${Math.round(n / 1000)}k`)
+
+/** The outline around a group's places (a convex hull, monotone chain), or null when they sit on a point or a line. */
+function outline(points) {
+  const pts = [...new Map(points.map((p) => [`${p[0]},${p[1]}`, [p[1], p[0]]])).values()].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  if (pts.length < 3) return null
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const half = (list) => {
+    const out = []
+    for (const p of list) {
+      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop()
+      out.push(p)
+    }
+    return out
+  }
+  const lower = half(pts)
+  const upper = half([...pts].reverse())
+  const ring = [...lower.slice(0, -1), ...upper.slice(0, -1)]
+  return ring.length >= 3 ? ring.map(([x, y]) => [y, x]) : null
+}
+
 function drawPlaces() {
   map.off('popupopen popupclose')
   map.on('popupopen', (e) => e.popup._source && e.popup._source.closeTooltip && e.popup._source.closeTooltip())
@@ -513,6 +534,30 @@ function drawPlaces() {
     home.n++
     home.items.push(p)
   }
+  // Drawn at the middle of their rows, two groups can drift into each other: merge any pair whose circles would touch.
+  const sizeOf = (n) => (n === 1 ? 12 : [26, 30, 36, 42][n < 10 ? 0 : n < 100 ? 1 : n < 1000 ? 2 : 3] + 14)
+  for (const g of bins) {
+    g.mx = g.items.reduce((t, p) => t + p.at[0], 0) / g.n
+    g.my = g.items.reduce((t, p) => t + p.at[1], 0) / g.n
+    g.px = map.latLngToLayerPoint([g.mx, g.my])
+  }
+  for (let merged = true; merged; ) {
+    merged = false
+    for (let x = 0; x < bins.length && !merged; x++)
+      for (let y = x + 1; y < bins.length; y++) {
+        const A = bins[x]
+        const B = bins[y]
+        if (A.px.distanceTo(B.px) >= (sizeOf(A.n) + sizeOf(B.n)) / 2 + 2) continue
+        A.items.push(...B.items)
+        A.mx = (A.mx * A.n + B.mx * B.n) / (A.n + B.n)
+        A.my = (A.my * A.n + B.my * B.n) / (A.n + B.n)
+        A.n += B.n
+        A.px = map.latLngToLayerPoint([A.mx, A.my])
+        bins.splice(y, 1)
+        merged = true
+        break
+      }
+  }
   for (const b of bins) {
     const at = b.at
     if (b.n === 1) {
@@ -523,20 +568,45 @@ function drawPlaces() {
         .addTo(layer)
       continue
     }
-    const size = Math.round(Math.min(44, 22 + Math.sqrt(b.n) * 2.2))
-    L.marker(at, {
-      icon: L.divIcon({ className: 'group', html: `<span>${b.n > 9999 ? `${Math.round(b.n / 1000)}k` : fmt(b.n)}</span>`, iconSize: [size, size] }),
+    // Four sizes, by how many rows: steps read better than a size per count, and the biggest never crowds a city.
+    const step = b.n < 10 ? 0 : b.n < 100 ? 1 : b.n < 1000 ? 2 : 3
+    const core = [26, 30, 36, 42][step]
+    const size = core + 14
+    // Drawn at the middle of its rows, so a group sits where they are rather than at the first one found.
+    const mid = [b.mx, b.my]
+    let hull = null
+    L.marker(mid, {
+      icon: L.divIcon({
+        className: `group-icon s${step}`,
+        html: `<span class="halo"></span><span class="core" style="width:${core}px;height:${core}px">${compact(b.n)}</span>`,
+        iconSize: [size, size],
+      }),
       keyboard: false,
+      riseOnHover: true,
     })
+      // Resting on a group outlines the area its rows cover.
+      .on('mouseover', () => {
+        const ring = outline(b.items.map((p) => p.at))
+        // Only when the area is bigger than the circle: a tight group's outline would hide under it.
+        const px = ring && ring.map((ll) => map.latLngToLayerPoint(ll))
+        const wide = px && Math.max(Math.max(...px.map((q) => q.x)) - Math.min(...px.map((q) => q.x)), Math.max(...px.map((q) => q.y)) - Math.min(...px.map((q) => q.y))) > core + 16
+        if (ring && wide) hull = L.polygon(ring, { color: cssVar('--kt-accent', '#2f6b4f'), weight: 1.5, opacity: 0.7, fillOpacity: 0.08, interactive: false }).addTo(layer)
+      })
+      .on('mouseout', () => {
+        if (hull) hull.remove()
+        hull = null
+      })
       .bindTooltip(() => {
         const t = el('div', 'tip')
         t.append(el('b', '', `${fmt(b.n)} rows`), el('span', '', 'Click to zoom in'))
         return t
-      }, { ...TIP, offset: [0, -size / 2 - 2] })
+      }, { ...TIP, offset: [0, -core / 2 - 4] })
       .on('click', () => {
         const lats = b.items.map((p) => p.at[0])
         const lngs = b.items.map((p) => p.at[1])
         const bb = [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]]
+        if (hull) hull.remove()
+        hull = null
         if (bb[0][0] === bb[1][0] && bb[0][1] === bb[1][1]) map.setView(bb[0], Math.min(14, map.getZoom() + 3), { animate: false })
         else map.fitBounds(bb, { padding: [40, 40], maxZoom: 14, animate: false })
       })
@@ -553,7 +623,16 @@ function fit() {
   }
   map.invalidateSize({ pan: false })
   if (n - s < 0.0005 && e - w < 0.0005) map.setView([(s + n) / 2, (w + e) / 2], placed.length === 1 ? 5 : 12, { animate: false })
-  else map.fitBounds([[s, w], [n, e]], { padding: [32, 32], maxZoom: 13, animate: false })
+  else {
+    // Worked out here rather than with fitBounds, which stopped at zoom 1 and left a world-wide table small in the view.
+    const a = map.project([n, w], 0)
+    const b = map.project([s, e], 0)
+    const size = map.getSize()
+    const pad = 48
+    const z = Math.log2(Math.min((size.x - pad * 2) / Math.max(1e-9, b.x - a.x), (size.y - pad * 2) / Math.max(1e-9, b.y - a.y)))
+    const zoom = Math.max(map.getMinZoom(), Math.min(13, Math.floor(z * 4) / 4))
+    map.setView(map.unproject(a.add(b).divideBy(2), 0), zoom, { animate: false })
+  }
   closeUp()
 }
 
