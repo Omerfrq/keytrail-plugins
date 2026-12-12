@@ -311,12 +311,17 @@ function labelColumn(data, skip) {
 // ── Drawing ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const AUTO_GROUP = 1500
-const CLOSE = 6
+// Rows drawn as pills with their price or name, like a listings map; past this many (or with Draw rows as Dots), dots.
+const PILLS_MAX = 300
+// Past this zoom even the 1:50m coast is too coarse to trust: the places sit on a plain grid with the scale bar.
+const CLOSE = 8
 const fmt = (n) => n.toLocaleString('en-US')
 const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
 let map = null
 let world = null
 let layer = null
+let labels = null
+let countries = []
 let ink = null
 let state = null
 let fitKey = null
@@ -353,23 +358,110 @@ function unwrapRings(fc) {
   return fc
 }
 
+// Where a country's name goes: the middle of its biggest piece, and that piece's size, to tell whether the name fits.
+function countryLabels(fc) {
+  return fc.features
+    .map((f) => {
+      const g = f.geometry
+      if (!g || !f.properties || !f.properties.name) return null
+      const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []
+      let best = null
+      for (const poly of polys) {
+        const r = poly[0]
+        let w = 180, s = 90, e = -180, n = -90
+        for (const [x, y] of r) {
+          w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y)
+        }
+        const area = (e - w) * (n - s)
+        if (!best || area > best.area) best = { area, w, s, e, n, r }
+      }
+      if (!best) return null
+      const lng = best.r.reduce((t, p) => t + p[0], 0) / best.r.length
+      const lat = best.r.reduce((t, p) => t + p[1], 0) / best.r.length
+      const name = f.properties.name.replace(/^Dem\. Rep\. /, 'DR ').replace(/ and /g, ' & ')
+      return { name, at: [lat, lng], box: [[best.s, best.w], [best.n, best.e]] }
+    })
+    .filter(Boolean)
+}
+
+/** Country names, then cities as you zoom in, placed so that no two overlap. Drawn under the rows, never clickable. */
+function drawLabels() {
+  if (!labels) return
+  labels.clearLayers()
+  const z = map.getZoom()
+  const view = map.getBounds().pad(0.1)
+  const taken = state && state.boxes ? state.boxes.map((r) => [...r]) : []
+  const fits = (x, y, w, h) => {
+    const r = [x - 4, y - 3, x + w + 4, y + h + 3]
+    if (taken.some((t) => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) return false
+    taken.push(r)
+    return true
+  }
+  const put = (at, cls, text, w, h, dot) => {
+    const node = el('span', cls, text)
+    if (dot) node.prepend(el('i'))
+    L.marker(at, { icon: L.divIcon({ className: 'lbl', html: node, iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'labels' }).addTo(labels)
+  }
+  const doCountries = () => {
+    if (z < 1.5 || z > 6.5) return
+    for (const c of countries) {
+      if (!view.contains(c.at)) continue
+      const a = map.latLngToContainerPoint(c.box[0])
+      const b = map.latLngToContainerPoint(c.box[1])
+      const text = z < 3 ? c.name.toUpperCase() : c.name.toUpperCase()
+      const w = text.length * 7 + 6
+      if (Math.abs(b.x - a.x) < w * 0.7 || Math.abs(a.y - b.y) < 12) continue
+      const p = map.latLngToContainerPoint(c.at)
+      if (fits(p.x - w / 2, p.y - 7, w, 14)) put(c.at, 'lbl-country', text)
+    }
+  }
+  const doCities = () => {
+    if (z < 2.75) return
+    for (const [name, lat, lng, rank, cap, minZoom] of window.KT_PLACES || []) {
+      if (minZoom > z + 1.2 || !view.contains([lat, lng])) continue
+      const p = map.latLngToContainerPoint([lat, lng])
+      const w = name.length * 6.4 + 14
+      if (fits(p.x - 4, p.y - 8, w, 16)) put([lat, lng], cap ? 'lbl-city cap' : 'lbl-city', name, w, 16, true)
+    }
+  }
+  if (z < 4.5) {
+    doCountries()
+    doCities()
+  } else {
+    doCities()
+    doCountries()
+  }
+}
+
 function makeMap(el) {
-  map = L.map(el, { zoomControl: true, attributionControl: true, worldCopyJump: true, minZoom: 1, maxZoom: 14, zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, inertia: false, preferCanvas: true })
+  map = L.map(el, { zoomControl: false, attributionControl: true, worldCopyJump: true, minZoom: 1, maxZoom: 14, zoomSnap: 0.25, zoomDelta: 0.75, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, inertia: false, preferCanvas: true })
   // A view before any layer: Leaflet's canvas renderer can't place a line on a map that has none yet.
   map.setView([20, 0], 1, { animate: false })
   map.attributionControl.setPrefix(false).addAttribution('Natural Earth')
-  world = L.geoJSON(unwrapRings(topojson.feature(window.KT_WORLD, window.KT_WORLD.objects.countries)), { interactive: false, style: () => ({ color: ink.border, weight: 0.8, fillColor: ink.land, fillOpacity: 1 }) }).addTo(map)
-  L.control.scale({ position: 'bottomright', maxWidth: 90 }).addTo(map)
-  map.on('zoomend', () => {
-    closeUp()
-    if (state && state.grouped) drawPlaces()
-  })
+  map.createPane('labels').style.zIndex = 450
+  const fc = unwrapRings(topojson.feature(window.KT_WORLD, window.KT_WORLD.objects.countries))
+  countries = countryLabels(fc)
+  world = L.geoJSON(fc, { interactive: false, style: () => ({ color: ink.border, weight: 0.7, fillColor: ink.land, fillOpacity: 1 }) }).addTo(map)
+  labels = L.layerGroup().addTo(map)
+  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Zoom in', zoomOutTitle: 'Zoom out' }).addTo(map)
+  L.control.scale({ position: 'bottomleft', maxWidth: 90 }).addTo(map)
+  map.on('zoomend', closeUp)
+  map.on('popupopen', (e) => e.popup._source && e.popup._source.closeTooltip && e.popup._source.closeTooltip())
+  // Groups regroup and pills make room for each other at each zoom, then the place names fit around them.
+  // Not while a card is open (Leaflet pans to fit it, and a redraw would close it): they catch up when it closes.
+  const cardOpen = () => !!(map._popup && map._popup.isOpen())
   map.on('moveend', () => {
-    if (state && state.grouped) drawPlaces()
+    if (state && !cardOpen()) drawPlaces()
+    drawLabels()
   })
+  map.on('popupclose', () => setTimeout(() => {
+    if (state && !cardOpen()) {
+      drawPlaces()
+      drawLabels()
+    }
+  }, 0))
 }
 
-// Close up, the 1:110m coast is too coarse to trust: the places sit on a plain grid with the scale bar.
 function closeUp() {
   const close = map.getZoom() > CLOSE
   map.getContainer().classList.toggle('kt-close', close)
@@ -387,6 +479,23 @@ const titleOf = (i) => {
   const v = state.data.rows[i][state.label]
   return v === null || v === '' ? `Row ${fmt(i + 1)}` : String(v).slice(0, 80)
 }
+// The pill's words: a price-like number when the rows have one (like a listings map), else the row's name.
+const PRICE_RE = /^(price|amount|total|cost|fare|rent|fee|revenue|value|salary|budget|balance|.*_(price|amount|total|cost))$/i
+function pillColumn(data, label, skip) {
+  const top = data.rows.slice(0, 50)
+  return data.columns.findIndex((c, k) => PRICE_RE.test(c.name) && !skip.includes(c.name) && k !== label && top.some((r) => r[k]) && top.every((r) => r[k] === null || r[k] === '' || /^-?\d+(\.\d+)?$/.test(r[k])))
+}
+function pillText(i) {
+  const { data, pill } = state
+  const v = pill >= 0 ? data.rows[i][pill] : null
+  if (v !== null && v !== undefined && v !== '') {
+    const n = Number(v)
+    return Math.abs(n) >= 1000 ? fmt(Math.round(n)) : String(Number(n.toFixed(2)))
+  }
+  const t = titleOf(i)
+  return t.length > 18 ? t.slice(0, 17) + '…' : t
+}
+
 // A second, short detail for the hover tip and the card's header: a column like city or status, not an id or the place.
 function detailColumn(data, label, skip) {
   const top = data.rows.slice(0, 50)
@@ -423,6 +532,11 @@ function card(p) {
   words.append(el('b', '', titleOf(i)))
   words.append(el('span', '', [data.table, detail >= 0 && row[detail] ? row[detail] : null, `row ${fmt(i + 1)}`].filter(Boolean).join(' · ')))
   head.append(words)
+  const x = el('button', 'x')
+  x.title = 'Close'
+  x.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  x.onclick = () => map.closePopup()
+  head.append(x)
   box.append(head)
   const dl = el('dl')
   let shown = 0
@@ -487,22 +601,61 @@ function outline(points) {
 }
 
 function drawPlaces() {
-  map.off('popupopen popupclose')
-  map.on('popupopen', (e) => e.popup._source && e.popup._source.closeTooltip && e.popup._source.closeTooltip())
   if (layer) layer.remove()
   layer = L.layerGroup().addTo(map)
-  const accent = cssVar('--kt-accent', '#2f6b4f')
-  const { placed, grouped, data, label } = state
+  const dark = document.documentElement.dataset.theme === 'dark'
+  const ink2 = dark ? '#ececec' : '#222222'
+  const { placed, grouped } = state
+  const dot = (at) => L.circleMarker(at, { radius: placed.length > 2000 ? 3.5 : 4.5, color: dark ? '#111' : '#ffffff', weight: 1.5, fillColor: ink2, fillOpacity: 1 })
+  // A pill on the place, with its price or name; black while its card is open.
+  const pin = (p) => {
+    const node = el('span', 'pill', pillText(p.i))
+    const m = L.marker(p.at, { icon: L.divIcon({ className: 'pin', html: node, iconSize: [0, 0] }), riseOnHover: true, keyboard: false })
+    m.on('popupopen', () => {
+      node.classList.add('on')
+      m.setZIndexOffset(2000)
+    })
+    m.on('popupclose', () => {
+      node.classList.remove('on')
+      m.setZIndexOffset(0)
+    })
+    return m
+  }
+  const pills = !grouped && (state.style === 'points' ? placed.length <= 2000 : state.style !== 'dots' && placed.length <= PILLS_MAX)
+  // Where the rows are drawn, in the view's pixels: place names keep out of these (drawLabels).
+  const boxes = (state.boxes = [])
+  const box = (at, w, h) => {
+    const c = map.latLngToContainerPoint(at)
+    const r = [c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2]
+    return r
+  }
+  const hits = (r) => boxes.some((t) => r[0] < t[2] + 3 && r[2] + 3 > t[0] && r[1] < t[3] + 2 && r[3] + 2 > t[1])
   if (!grouped) {
-    const r = placed.length > 2000 ? 3.5 : 5
-    for (const p of placed) {
-      const one =
-        p.point
-          ? L.circleMarker(p.at, { radius: r, color: '#ffffff', weight: 1, fillColor: accent, fillOpacity: 0.9 })
-          : L.geoJSON(p.geometry, { style: { color: accent, weight: 2, fillColor: accent, fillOpacity: 0.14 }, pointToLayer: (_f, at) => L.circleMarker(at, { radius: r, color: '#ffffff', weight: 1, fillColor: accent, fillOpacity: 0.9 }) })
-      one.bindTooltip(() => tipHtml(p.i), TIP)
-      one.bindPopup(() => card(p), POP)
+    // Pills first where they fit; a pill that would overlap one already placed is a dot until you zoom in, as on a
+    // listings map. The open card's pill always stays a pill.
+    const open = map._popup && map._popup.isOpen() ? map._popup._kt : null
+    const order = pills ? [...placed].sort((x, y) => (y.i === open) - (x.i === open)) : placed
+    const asDot = []
+    for (const p of order) {
+      if (!p.point) L.geoJSON(p.geometry, { interactive: false, style: { color: ink2, weight: 1.5, opacity: 0.8, fillColor: ink2, fillOpacity: 0.07 } }).addTo(layer)
+      if (pills) {
+        const r = box(p.at, pillText(p.i).length * 7 + 20, 24)
+        if (hits(r)) {
+          asDot.push(p)
+          continue
+        }
+        boxes.push(r)
+      }
+      const one = pills ? pin(p) : dot(p.at)
+      if (!pills) boxes.push(box(p.at, 10, 10))
+      one.bindTooltip(() => tipHtml(p.i), pills ? { ...TIP, offset: [0, -16] } : TIP)
+      one.bindPopup(() => card(p), pills ? { ...POP, offset: [0, -12] } : POP)
+      one.on('popupopen', (e) => (e.popup._kt = p.i))
       one.addTo(layer)
+    }
+    for (const p of asDot) {
+      boxes.push(box(p.at, 10, 10))
+      dot(p.at).bindTooltip(() => tipHtml(p.i), TIP).bindPopup(() => card(p), POP).on('popupopen', (e) => (e.popup._kt = p.i)).addTo(layer).bringToBack()
     }
     return
   }
@@ -562,7 +715,8 @@ function drawPlaces() {
     const at = b.at
     if (b.n === 1) {
       const p = b.items[0]
-      L.circleMarker(p.at, { radius: 5, color: '#ffffff', weight: 1, fillColor: accent, fillOpacity: 0.9 })
+      boxes.push(box(p.at, 10, 10))
+      dot(p.at)
         .bindTooltip(() => tipHtml(p.i), TIP)
         .bindPopup(() => card(p), POP)
         .addTo(layer)
@@ -574,11 +728,12 @@ function drawPlaces() {
     const size = core + 14
     // Drawn at the middle of its rows, so a group sits where they are rather than at the first one found.
     const mid = [b.mx, b.my]
+    boxes.push(box(mid, core + 8, core + 8))
     let hull = null
     L.marker(mid, {
       icon: L.divIcon({
         className: `group-icon s${step}`,
-        html: `<span class="halo"></span><span class="core" style="width:${core}px;height:${core}px">${compact(b.n)}</span>`,
+        html: `<span class="core" style="width:${core}px;height:${core}px">${compact(b.n)}</span>`,
         iconSize: [size, size],
       }),
       keyboard: false,
@@ -590,7 +745,7 @@ function drawPlaces() {
         // Only when the area is bigger than the circle: a tight group's outline would hide under it.
         const px = ring && ring.map((ll) => map.latLngToLayerPoint(ll))
         const wide = px && Math.max(Math.max(...px.map((q) => q.x)) - Math.min(...px.map((q) => q.x)), Math.max(...px.map((q) => q.y)) - Math.min(...px.map((q) => q.y))) > core + 16
-        if (ring && wide) hull = L.polygon(ring, { color: cssVar('--kt-accent', '#2f6b4f'), weight: 1.5, opacity: 0.7, fillOpacity: 0.08, interactive: false }).addTo(layer)
+        if (ring && wide) hull = L.polygon(ring, { color: ink2, weight: 1.5, opacity: 0.55, dashArray: '4 4', fillColor: ink2, fillOpacity: 0.05, interactive: false }).addTo(layer)
       })
       .on('mouseout', () => {
         if (hull) hull.remove()
@@ -639,7 +794,8 @@ function fit() {
 function render(data) {
   const settings = data.settings || {}
   const dark = document.documentElement.dataset.theme === 'dark'
-  ink = dark ? { water: '#161c1f', land: '#2a3035', border: '#4a535a', grid: '#232a2e' } : { water: '#e6edf2', land: '#fbfbf9', border: '#b9c2c9', grid: '#e9edf0' }
+  // Soft and quiet, so the rows stand out: pale land, a gentle blue sea, hairline borders.
+  ink = dark ? { water: '#18232c', land: '#25292e', border: '#3b4148', grid: '#2c3137' } : { water: '#cde4f1', land: '#f7f6f2', border: '#d9d5cb', grid: '#ebe9e3' }
   const root = document.documentElement.style
   root.setProperty('--kt-water', ink.water)
   root.setProperty('--kt-land', ink.land)
@@ -689,7 +845,7 @@ function render(data) {
   const draw = settings.draw || 'auto'
   const skip = src.label.split(', ')
   const lab = labelColumn(data, skip)
-  state = { data, placed, label: lab, detail: detailColumn(data, lab, skip), skip, grouped: draw === 'groups' || (draw === 'auto' && placed.length > AUTO_GROUP && placed.every((p) => p.point)) }
+  state = { data, placed, label: lab, detail: detailColumn(data, lab, skip), pill: pillColumn(data, lab, skip), style: draw, skip, grouped: draw === 'groups' || (draw === 'auto' && placed.length > AUTO_GROUP && placed.every((p) => p.point)) }
 
   const parts = [`${fmt(placed.length)} of ${fmt(data.rows.length)} rows on the map`]
   if (data.total > data.rows.length) parts[0] = `${fmt(placed.length)} of the first ${fmt(data.rows.length)} rows on the map`
@@ -704,9 +860,10 @@ function render(data) {
   if (key !== fitKey) {
     fitKey = key
     fit()
-    requestAnimationFrame(fit)
+    requestAnimationFrame(() => (fit(), drawPlaces(), drawLabels()))
   }
   drawPlaces()
+  drawLabels()
 }
 
 document.getElementById('fit').onclick = () => state && fit()

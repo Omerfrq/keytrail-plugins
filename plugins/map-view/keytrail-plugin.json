@@ -40,11 +40,15 @@
       "options": [
         {
           "value": "auto",
-          "label": "Points, grouped if many"
+          "label": "Pills, grouped if many"
         },
         {
           "value": "points",
-          "label": "Points"
+          "label": "Pills"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
         },
         {
           "value": "groups",

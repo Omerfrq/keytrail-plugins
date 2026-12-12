@@ -1,63 +1,93 @@
 html, body { height: 100%; }
-main { display: flex; flex-direction: column; height: 100%; }
-#bar { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--kt-line); font-size: 12px; color: var(--kt-ink-2); white-space: nowrap; }
-#bar.alone { white-space: normal; padding: 12px 16px; border: 0; color: var(--kt-ink); font-size: 13px; }
-#bar.alone #fit { display: none; }
-#words { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-#pick { display: flex; gap: 12px; margin-left: auto; }
-#pick button { border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; padding: 9px 0 8px; color: var(--kt-ink-3); font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 11.5px; }
-#pick button.on { border-bottom-color: var(--kt-ink); color: var(--kt-ink); }
+:root { --pin-bg: #ffffff; --pin-ink: #222222; --pin-on-bg: #222222; --pin-on-ink: #ffffff; --chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 14px rgba(0, 0, 0, 0.12); --lbl: #8e9196; --lbl-city: #55595f; --halo: #f7f6f2; }
+:root[data-theme='dark'] { --pin-bg: #454a52; --pin-ink: #f2f2f2; --pin-on-bg: #f2f2f2; --pin-on-ink: #18191b; --chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.45); --lbl: #7b8188; --lbl-city: #b4b9c0; --halo: #25292e; }
+main { position: relative; display: flex; flex-direction: column; height: 100%; }
+
+/* What's on the map and the controls float over it, as small white chips. */
+#bar { position: absolute; z-index: 1000; top: 12px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px; pointer-events: none; font-size: 12px; white-space: nowrap; }
+#bar > * { pointer-events: auto; }
+#words { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 7px 12px; border-radius: 999px; background: var(--kt-bg); color: var(--kt-ink-2); box-shadow: var(--chip-shadow); }
+#pick { display: flex; gap: 2px; margin-left: auto; padding: 3px; border-radius: 999px; background: var(--kt-bg); box-shadow: var(--chip-shadow); }
+#pick:empty { display: none; }
+#pick button { border: 0; border-radius: 999px; padding: 4px 10px; background: none; color: var(--kt-ink-3); font: 11.5px ui-monospace, "JetBrains Mono", monospace; }
+#pick button.on { background: var(--pin-on-bg); color: var(--pin-on-ink); }
 #pick:empty + #fit { margin-left: auto; }
-button { font: inherit; font-size: 12px; border: 1px solid var(--kt-line); background: transparent; color: var(--kt-ink); border-radius: 7px; padding: 3px 10px; cursor: default; }
+button { font: inherit; cursor: default; }
+#fit { border: 0; padding: 7px 14px; border-radius: 999px; background: var(--kt-bg); color: var(--kt-ink); font-weight: 500; font-size: 12px; box-shadow: var(--chip-shadow); }
+#fit:hover, #pick button:not(.on):hover { color: var(--kt-ink); }
+#bar.alone { position: static; white-space: normal; padding: 14px 16px; font-size: 13px; }
+#bar.alone #words { padding: 0; box-shadow: none; background: none; color: var(--kt-ink); white-space: normal; }
+#bar.alone #fit { display: none; }
+
 #kt-map { flex: 1; min-height: 0; background: var(--kt-water); }
 #kt-map[hidden] { display: none; }
 .leaflet-container { font: inherit; background: var(--kt-water); }
-.leaflet-control-attribution { font-size: 10px; background: transparent !important; color: var(--kt-ink-3); }
+.leaflet-control-attribution { font-size: 10px; background: transparent !important; color: var(--lbl); }
 .leaflet-control-attribution a { color: inherit; }
-.leaflet-bar a { background: var(--kt-bg); color: var(--kt-ink); border-color: var(--kt-line); }
-.leaflet-control-scale-line { background: color-mix(in srgb, var(--kt-bg) 80%, transparent); border-color: var(--kt-ink-3); color: var(--kt-ink-2); font-size: 10px; }
+.leaflet-bottom.leaflet-right .leaflet-control-zoom { margin: 0 12px 26px 0; }
+.leaflet-touch .leaflet-bar, .leaflet-bar { border: 0; border-radius: 10px; overflow: hidden; box-shadow: var(--chip-shadow); }
+.leaflet-bar a, .leaflet-touch .leaflet-bar a { width: 32px; height: 32px; line-height: 30px; font: 400 18px/31px system-ui, sans-serif; background: var(--kt-bg); color: var(--kt-ink); border-color: var(--kt-line); }
+.leaflet-bar a:hover { background: var(--kt-fill); color: var(--kt-ink); }
+.leaflet-bar a.leaflet-disabled { background: var(--kt-bg); color: var(--kt-ink-3); }
+.leaflet-control-scale { margin: 0 0 10px 12px !important; }
+.leaflet-control-scale-line { background: color-mix(in srgb, var(--kt-bg) 75%, transparent); border-color: var(--lbl); color: var(--kt-ink-2); font-size: 10px; }
 #kt-map.kt-close { background-color: var(--kt-land); background-image: linear-gradient(var(--kt-grid) 1px, transparent 1px), linear-gradient(90deg, var(--kt-grid) 1px, transparent 1px); background-size: 32px 32px; }
-:root { --kt-on-accent: #ffffff; }
-:root[data-theme='dark'] { --kt-on-accent: #10201a; }
-/* A group: a solid core with its count, on a soft halo; resting on it lifts the halo and outlines its area. */
+
+/* Place names: quiet, under the rows, with a soft edge so a border line never cuts through them. */
+.lbl { pointer-events: none; }
+.lbl span { position: absolute; white-space: nowrap; text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo); }
+.lbl-country { transform: translate(-50%, -50%); color: var(--lbl); font: 600 9.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.12em; }
+.lbl-city { transform: translate(-4px, -50%); display: flex; align-items: center; gap: 5px; color: var(--lbl-city); font: 400 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.lbl-city.cap { font-weight: 500; }
+.lbl-city i { width: 4px; height: 4px; border-radius: 50%; background: var(--lbl); box-shadow: 0 0 0 1.5px var(--halo); }
+.lbl-city.cap i { width: 5px; height: 5px; background: var(--lbl-city); }
+
+/* A row as a pill with its price or name; black while its card is open. */
+.pin { background: none; border: 0; }
+.pill { position: absolute; transform: translate(-50%, -50%); padding: 5px 9px; border-radius: 999px; background: var(--pin-bg); color: var(--pin-ink); font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 5px rgba(0, 0, 0, 0.16); transition: transform 100ms ease-out, box-shadow 100ms ease-out; }
+.pin:hover .pill { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.22); }
+.pill.on { background: var(--pin-on-bg); color: var(--pin-on-ink); transform: translate(-50%, -50%) scale(1.07); }
+
+/* A group: a white disc with its count; resting on it outlines the area its rows cover. */
 .group-icon { display: grid; place-items: center; background: none; border: 0; }
-.group-icon .halo { position: absolute; inset: 0; border-radius: 50%; background: color-mix(in srgb, var(--kt-accent) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kt-accent) 18%, transparent); transition: transform 120ms ease-out, background-color 120ms ease-out; }
-.group-icon .core { position: relative; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--kt-accent) 82%, #ffffff), var(--kt-accent) 72%); border: 1.5px solid var(--kt-bg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08); color: var(--kt-on-accent); font: 600 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.group-icon.s2 .core, .group-icon.s3 .core { font-size: 12px; }
-.group-icon:hover .halo, .group-icon.hov .halo { transform: scale(1.12); background: color-mix(in srgb, var(--kt-accent) 24%, transparent); }
-@media (prefers-reduced-motion: reduce) { .group-icon .halo { transition: none; } }
+.group-icon .core { display: grid; place-items: center; border-radius: 50%; background: var(--pin-bg); color: var(--pin-ink); font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.18), 0 0 0 5px color-mix(in srgb, var(--pin-bg) 45%, transparent); transition: transform 100ms ease-out; }
+.group-icon.s3 .core { font-size: 12.5px; }
+.group-icon:hover .core, .group-icon.hov .core { transform: scale(1.07); background: var(--pin-on-bg); color: var(--pin-on-ink); }
+@media (prefers-reduced-motion: reduce) { .pill, .group-icon .core { transition: none; } }
 
 /* The hover tip: the row's name, and one detail under it. */
-.leaflet-tooltip.kt-tip { padding: 6px 10px; background: var(--kt-bg); color: var(--kt-ink); border: 1px solid var(--kt-line); border-radius: 8px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.06); white-space: nowrap; }
+.leaflet-tooltip.kt-tip { padding: 7px 11px; background: var(--kt-bg); color: var(--kt-ink); border: 0; border-radius: 10px; box-shadow: var(--chip-shadow); white-space: nowrap; }
 .leaflet-tooltip.kt-tip:before { display: none; }
 .tip { display: flex; flex-direction: column; gap: 1px; font: 12px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.tip b { font-weight: 500; font-size: 12.5px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.tip b { font-weight: 600; font-size: 12.5px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .tip span { color: var(--kt-ink-3); font-size: 11.5px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 
-/* The card a click opens. */
-.kt-pop .leaflet-popup-content-wrapper { padding: 0; background: var(--kt-bg); color: var(--kt-ink); border-radius: 12px; border: 1px solid var(--kt-line); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.06); }
+/* The card a click opens: floats over the map, no frame, a soft shadow. */
+.kt-pop .leaflet-popup-content-wrapper { padding: 0; background: var(--kt-bg); color: var(--kt-ink); border-radius: 14px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.08); }
 .kt-pop .leaflet-popup-content { margin: 0; width: auto !important; font: 12.5px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.kt-pop .leaflet-popup-tip-container { width: 24px; height: 12px; margin-left: -12px; }
-.kt-pop .leaflet-popup-tip { width: 12px; height: 12px; padding: 0; margin: -7px auto 0; background: var(--kt-bg); border: 1px solid var(--kt-line); box-shadow: none; }
-.card { width: 264px; }
-.card .head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 10px; }
-.card .mark { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--kt-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--kt-accent) 20%, transparent); }
-.card .words { display: flex; flex-direction: column; min-width: 0; }
-.card .words b { font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .words span { color: var(--kt-ink-3); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card dl { margin: 0; padding: 2px 14px 6px; border-top: 1px solid var(--kt-line); }
-.card .line { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--kt-line) 60%, transparent); }
-.card .line:last-child { border-bottom: 0; }
-.card dt { flex: none; color: var(--kt-ink-3); font-size: 11.5px; white-space: nowrap; }
-.card dd { flex: 1; min-width: 0; margin: 0; text-align: right; font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kt-pop .leaflet-popup-tip-container { display: none; }
+.card { width: 272px; }
+.card .head { display: flex; align-items: center; gap: 10px; padding: 14px 12px 10px 16px; }
+.card .mark { display: none; }
+.card .words { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.card .words b { font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .words span { color: var(--kt-ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .x { flex: none; align-self: flex-start; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--kt-fill); color: var(--kt-ink-2); }
+.card .x:hover { color: var(--kt-ink); }
+.card dl { margin: 0 16px; padding: 4px 0; border-top: 1px solid var(--kt-line); }
+.card .line { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; }
+.card dt { flex: none; color: var(--kt-ink-3); font-size: 12px; white-space: nowrap; }
+.card dd { flex: 1; min-width: 0; margin: 0; text-align: right; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card dd.num { font-variant-numeric: tabular-nums; }
-.card dd.null { font-style: italic; color: var(--kt-ink-3); font-family: inherit; }
-.card .foot { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-top: 1px solid var(--kt-line); background: var(--kt-fill); border-radius: 0 0 12px 12px; }
+.card dd.null { font-style: italic; color: var(--kt-ink-3); }
+.card .foot { display: flex; align-items: center; gap: 8px; padding: 10px 12px 12px 16px; border-top: 1px solid var(--kt-line); }
 .card .where { display: inline-flex; align-items: center; gap: 6px; min-width: 0; border: 0; padding: 2px 0; background: none; color: var(--kt-ink-3); font: 11px ui-monospace, "JetBrains Mono", monospace; }
 .card .where span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card .where svg { flex: none; opacity: 0; }
 .card .where:hover { color: var(--kt-ink-2); }
 .card .where:hover svg { opacity: 1; }
-.card .where.done { color: var(--kt-accent); }
-.card .show { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid var(--kt-line); border-radius: 7px; background: var(--kt-bg); color: var(--kt-ink); font: 500 12px system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04); }
-.card .show:hover { border-color: var(--kt-ink-3); }
+.card .where.done { color: var(--kt-ink); }
+.card .show { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--pin-on-bg); color: var(--pin-on-ink); font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.card .show:hover { opacity: 0.88; }
+:root[data-theme='dark'] .pill, :root[data-theme='dark'] .group-icon .core { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.5); }
+:root[data-theme='dark'] .pill.on, :root[data-theme='dark'] .group-icon:hover .core { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }

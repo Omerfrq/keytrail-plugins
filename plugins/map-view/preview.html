@@ -40,32 +40,35 @@
   .q .k { color: #a1a1aa; margin-right: 10px; }
   .q .s { color: #2f6b4f; }
   .find { height: 28px; padding: 0 12px; border-radius: 7px; background: #2f6b4f; color: #fff; display: flex; align-items: center; font-weight: 500; font-size: 12px; }
-  .words { height: 34px; flex: none; display: flex; align-items: center; padding: 0 16px; font-size: 12px; color: #52525b; border-bottom: 1px solid #e4e4e7; white-space: nowrap; }
-  .words .fit { margin-left: auto; margin-right: 40px; border: 1px solid #e4e4e7; border-radius: 7px; padding: 2px 10px; color: #18181b; }
-  #map { flex: 1; background: #e6edf2; }
-  .leaflet-container { font: inherit; background: #e6edf2; }
-  .leaflet-control-attribution { font-size: 10px; background: transparent !important; color: #a1a1aa; }
-  .group-icon { display: grid; place-items: center; background: none; border: 0; }
-  .group-icon .halo { position: absolute; inset: 0; border-radius: 50%; background: rgba(47,107,79,.14); box-shadow: inset 0 0 0 1px rgba(47,107,79,.18); }
-  .group-icon .core { position: relative; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #59896f, #2f6b4f 72%); border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22), 0 0 0 .5px rgba(0,0,0,.08); color: #fff; font: 600 11px/1 Inter; font-variant-numeric: tabular-nums; }
-  .group-icon.s2 .core, .group-icon.s3 .core { font-size: 12px; }
-
-  .card { position: absolute; z-index: 800; width: 264px; background: #fff; border-radius: 12px; border: 1px solid #e4e4e7;
-    box-shadow: 0 18px 40px -12px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.06); }
-  .card::after { content: ''; position: absolute; bottom: -7px; left: calc(50% - 6px); width: 12px; height: 12px; background: #f4f4f5; transform: rotate(45deg); border-right: 1px solid #e4e4e7; border-bottom: 1px solid #e4e4e7; }
-  .card .head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 10px; }
-  .card .mk { width: 10px; height: 10px; border-radius: 50%; background: #2f6b4f; box-shadow: 0 0 0 3px rgba(47,107,79,.2); }
-  .card .wd { display: flex; flex-direction: column; }
-  .card .wd b { font: 600 13.5px Inter; letter-spacing: -0.01em; }
-  .card .wd span { color: #a1a1aa; font-size: 11.5px; white-space: nowrap; }
-  .card dl { margin: 0; padding: 2px 14px 6px; border-top: 1px solid #e4e4e7; }
-  .card .ln { display: flex; gap: 12px; padding: 5px 0; border-bottom: 1px solid #f0f0f1; }
-  .card .ln:last-child { border-bottom: 0; }
-  .card dt { color: #a1a1aa; font-size: 11.5px; }
-  .card dd { flex: 1; margin: 0; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; white-space: nowrap; }
-  .card .ft { display: flex; align-items: center; padding: 8px 10px 8px 14px; border-top: 1px solid #e4e4e7; background: #f4f4f5; border-radius: 0 0 12px 12px; }
+  .mapwrap { position: relative; flex: 1; }
+  #map { position: absolute; inset: 0; background: #cde4f1; }
+  .chip { position: absolute; z-index: 1000; top: 12px; padding: 7px 12px; border-radius: 999px; background: #fff; color: #52525b; font-size: 12px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.12); }
+  .chip.l { left: 12px; } .chip.r { right: 52px; color: #18181b; font-weight: 500; }
+  .leaflet-container { font: inherit; background: #cde4f1; }
+  .leaflet-control-attribution { font-size: 10px; background: transparent !important; color: #8e9196; }
+  .lbl span { position: absolute; white-space: nowrap; text-shadow: 0 0 2px #f7f6f2, 0 0 2px #f7f6f2, 0 0 3px #f7f6f2; }
+  .lbl-country { transform: translate(-50%, -50%); color: #8e9196; font: 600 9.5px/1 Inter; letter-spacing: .12em; }
+  .lbl-city { transform: translate(-4px, -50%); display: flex; align-items: center; gap: 5px; color: #55595f; font: 400 11.5px/1 Inter; }
+  .lbl-city i { width: 4px; height: 4px; border-radius: 50%; background: #8e9196; box-shadow: 0 0 0 1.5px #f7f6f2; }
+  .pin { background: none; border: 0; }
+  .pill { position: absolute; transform: translate(-50%, -50%); padding: 5px 9px; border-radius: 999px; background: #fff; color: #222; font: 600 12px/1 Inter; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 2px 5px rgba(0,0,0,.16); }
+  .pill.on { background: #222; color: #fff; transform: translate(-50%, -50%) scale(1.07); }
+  .zoom { position: absolute; z-index: 1000; right: 12px; bottom: 26px; width: 32px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.12); }
+  .zoom span { display: grid; place-items: center; height: 32px; font-size: 18px; color: #18181b; }
+  .zoom span + span { border-top: 1px solid #e4e4e7; }
+  .card { position: absolute; z-index: 800; width: 272px; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.08); }
+  .card .head { display: flex; align-items: flex-start; gap: 10px; padding: 14px 12px 10px 16px; }
+  .card .wd { display: flex; flex-direction: column; flex: 1; }
+  .card .wd b { font: 600 14.5px Inter; letter-spacing: -0.01em; }
+  .card .wd span { color: #a1a1aa; font-size: 12px; white-space: nowrap; }
+  .card .x { width: 26px; height: 26px; border-radius: 50%; background: #f4f4f5; display: grid; place-items: center; color: #52525b; }
+  .card dl { margin: 0 16px; padding: 4px 0; border-top: 1px solid #e4e4e7; }
+  .card .ln { display: flex; gap: 12px; padding: 5px 0; }
+  .card dt { color: #a1a1aa; font-size: 12px; }
+  .card dd { flex: 1; margin: 0; text-align: right; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .card .ft { display: flex; align-items: center; padding: 10px 12px 12px 16px; border-top: 1px solid #e4e4e7; }
   .card .wh { color: #a1a1aa; font: 11px 'JetBrains Mono', monospace; }
-  .card .btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 7px; background: #fff; font: 500 12px Inter; }
+  .card .btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; background: #222; color: #fff; font: 600 12px Inter; }
   .step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: #18181b; box-shadow: 0 4px 12px rgba(40,30,80,.18); z-index: 900; }
   #cursor { z-index: 901; }
 </style>
@@ -74,7 +77,7 @@
 <div class="copyblock">
   <div class="brand"><img src="icon.svg" alt=""><div><b>Map view</b><span>Keytrail Gallery · result view</span></div></div>
   <h1>Every row in your<br>table, on a map.</h1>
-  <p class="sub">Switch a table with places in it to Map view. Its rows are grouped where they are, a click shows one, and nothing is sent anywhere.</p>
+  <p class="sub">Switch a table with places in it to Map view. Each row sits where it is with its price or name, a click opens it, and nothing is sent anywhere.</p>
 </div>
 <div class="win">
   <div class="title">
@@ -87,11 +90,10 @@
     </span>
   </div>
   <div class="bar"><span class="q mono"><span class="k">WHERE</span>status =&nbsp;<span class="s">'delivered'</span></span><span class="find">Find</span></div>
-  <div class="words">3,412 of 3,480 rows on the map · 68 with no place<span class="fit">Fit all</span></div>
-  <div id="map"></div>
+  <div class="mapwrap"><div id="map"></div><span class="chip l">3,412 of 3,480 rows on the map</span><span class="chip r">Fit all</span><span class="zoom"><span>+</span><span>&minus;</span></span></div>
 </div>
 <div class="card" id="card">
-  <div class="head"><span class="mk"></span><div class="wd"><b>Ada Lovelace</b><span>deliveries · Lisbon · row 214</span></div></div>
+  <div class="head"><div class="wd"><b>Ada Lovelace</b><span>deliveries · Lisbon · row 214</span></div><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div>
   <dl><div class="ln"><dt>status</dt><dd>delivered</dd></div><div class="ln"><dt>amount</dt><dd>84.20</dd></div><div class="ln"><dt>delivered_at</dt><dd>2026-12-09 14:12</dd></div></dl>
   <div class="ft"><span class="wh">38.7223, -9.1393</span><span class="btn">Show row <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
 </div>
@@ -102,27 +104,44 @@
 <script src="leaflet.js"></script>
 <script src="topojson.js"></script>
 <script src="world.js"></script>
+<script src="places.js"></script>
 <script>
-  const m = L.map('map', { zoomControl: true, attributionControl: true, zoomAnimation: false, fadeAnimation: false, preferCanvas: true, zoomSnap: 0.25 }).setView([47.5, 7], 4)
+  const m = L.map('map', { zoomControl: false, attributionControl: true, zoomAnimation: false, fadeAnimation: false, preferCanvas: true, zoomSnap: 0.25 }).setView([46, 4.5], 3.75)
   m.attributionControl.setPrefix(false).addAttribution('Natural Earth')
-  L.geoJSON(topojson.feature(KT_WORLD, KT_WORLD.objects.countries), { style: () => ({ color: '#b9c2c9', weight: 0.8, fillColor: '#fbfbf9', fillOpacity: 1 }) }).addTo(m)
-  // Groups as Map view draws them (made-up counts), and a few single places.
-  const groups = [[51.5, -0.12, 612], [48.86, 2.35, 388], [52.52, 13.4, 341], [40.42, -3.7, 296], [41.9, 12.5, 254], [52.37, 4.9, 187], [59.33, 18.07, 96], [52.23, 21.01, 164], [53.35, -6.26, 118], [45.46, 9.19, 203], [50.08, 14.44, 91], [47.5, 19.04, 77], [55.68, 12.57, 102], [37.98, 23.73, 66]]
-  for (const [a, b, n] of groups) {
-    const step = n < 10 ? 0 : n < 100 ? 1 : n < 1000 ? 2 : 3
-    const core = [26, 30, 36, 42][step]
-    L.marker([a, b], { icon: L.divIcon({ className: `group-icon s${step}`, html: `<span class="halo"></span><span class="core" style="width:${core}px;height:${core}px">${n}</span>`, iconSize: [core + 14, core + 14] }) }).addTo(m)
+  m.createPane('labels').style.zIndex = 450
+  L.geoJSON(topojson.feature(KT_WORLD, KT_WORLD.objects.countries), { style: () => ({ color: '#d9d5cb', weight: 0.7, fillColor: '#f7f6f2', fillOpacity: 1 }) }).addTo(m)
+  // Made-up amounts at cities, as pills, the way Map view draws them; Lisbon's card is open.
+  const rows = [[38.72, -9.14, '84.20'], [40.42, -3.7, '126.50'], [41.39, 2.17, '58.90'], [48.86, 2.35, '212.00'], [51.51, -0.13, '97.40'], [53.35, -6.26, '43.10'], [52.37, 4.9, '175.80'], [50.85, 4.35, '64.30'], [52.52, 13.4, '149.00'], [48.14, 11.58, '88.60'], [50.08, 14.44, '39.90'], [48.21, 16.37, '121.70'], [47.5, 19.04, '72.25'], [52.23, 21.01, '56.40'], [45.46, 9.19, '193.10'], [41.9, 12.5, '110.00'], [40.85, 14.27, '35.60'], [43.3, 5.37, '66.80'], [45.76, 4.84, '102.30'], [55.68, 12.57, '141.20'], [59.33, 18.07, '77.70'], [59.91, 10.75, '89.90'], [37.98, 23.73, '47.50'], [44.43, 26.1, '29.80'], [43.26, -2.93, '61.40'], [46.2, 6.14, '233.40'], [53.55, 9.99, '118.60'], [37.39, -5.98, '52.90']]
+  const boxes = []
+  for (const [a, b, t] of rows) {
+    const c = m.latLngToContainerPoint([a, b]), w = t.length * 7 + 20
+    const r = [c.x - w / 2, c.y - 12, c.x + w / 2, c.y + 12]
+    if (boxes.some((t) => r[0] < t[2] + 3 && r[2] + 3 > t[0] && r[1] < t[3] + 2 && r[3] + 2 > t[1])) continue
+    boxes.push(r)
+    const node = document.createElement('span'); node.className = 'pill' + (a === 38.72 ? ' on' : ''); node.textContent = t
+    L.marker([a, b], { icon: L.divIcon({ className: 'pin', html: node, iconSize: [0, 0] }) }).addTo(m)
   }
-  const singles = [[38.72, -9.14], [43.3, 5.37], [60.17, 24.94], [57.7, 11.97], [46.2, 6.14], [43.26, -2.93], [39.47, -0.38], [44.43, 26.1], [62.0, 10.5]]
-  for (const p of singles) L.circleMarker(p, { radius: 5, color: '#fff', weight: 1, fillColor: '#2f6b4f', fillOpacity: 0.9 }).addTo(m)
+  const fits = (r) => { if (boxes.some((t) => r[0] < t[2] + 3 && r[2] + 3 > t[0] && r[1] < t[3] + 2 && r[3] + 2 > t[1])) return false; boxes.push(r); return true }
+  for (const [name, lat, lng, , , mz] of KT_PLACES) {
+    if (mz > 4.4) continue
+    const c = m.latLngToContainerPoint([lat, lng]), w = name.length * 6.4 + 14
+    if (!fits([c.x - 4, c.y - 8, c.x + w, c.y + 8])) continue
+    const node = document.createElement('span'); node.className = 'lbl-city'; node.textContent = name; node.prepend(document.createElement('i'))
+    L.marker([lat, lng], { icon: L.divIcon({ className: 'lbl', html: node, iconSize: [0, 0] }), pane: 'labels', interactive: false }).addTo(m)
+  }
   // Lisbon's point is open: the card sits above it.
   const at = (el, x, y) => Object.assign(el.style, { left: x + 'px', top: y + 'px' })
   const box = document.getElementById('map').getBoundingClientRect()
   const p = m.latLngToContainerPoint([38.72, -9.14])
   const card = document.getElementById('card')
   const c0 = card.getBoundingClientRect()
-  at(card, box.left + p.x - c0.width / 2, box.top + p.y - c0.height - 14)
+  at(card, Math.max(box.left + 14, box.left + p.x - c0.width / 2), box.top + p.y - c0.height - 22)
   const c = card.getBoundingClientRect()
+  // Pills under the card are hidden, as the open card hides them in Keytrail.
+  for (const n of document.querySelectorAll('.pill:not(.on)')) {
+    const r = n.getBoundingClientRect()
+    if (r.right > c.left - 4 && r.left < c.right + 4 && r.bottom > c.top - 4 && r.top < c.bottom + 4) n.style.display = 'none'
+  }
   const mv = document.getElementById('mv').getBoundingClientRect()
   at(document.getElementById('s1'), mv.left - 14, mv.top - 14)
   at(document.getElementById('cursor'), mv.left + mv.width * 0.5, mv.bottom - 6)
