@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- A listing shot, from the listing-shot skill. Copy this file next to the plugin (for a built-in:
+     docs/plugins/shots/<id>.html; for the Gallery: plugins/<name>/preview.html), fix the two paths below, and replace
+     every UPPER_CASE placeholder. Made-up data only: the picture is public. -->
+<html><head><meta charset="utf-8">
+<!-- Built-ins link the skill's files. The Gallery repo is its own repository: paste shot.css and shot.js inline there. -->
+<link rel="stylesheet" href="../../../.claude/skills/listing-shot/shot.css">
+<script src="../../../.claude/skills/listing-shot/shot.js"></script>
+<style>
+  /* The wallpaper family (SKILL.md, Wallpapers). */
+  :root { --wash-a: #f2b48a; --wash-b: #b9c7f2; --wash-c: #c9b6ea; --ground-1: #eef0f7; --ground-2: #f3ece8; }
+  /* Anything this scene needs beyond shot.css goes here. */
+</style></head>
+<body>
+
+<!-- 1. The copy: mark, name, kind; a headline in two lines you break yourself; one or two sentences. -->
+<div class="copy">
+  <div class="brand"><img src="ICON.svg" alt=""><div><b>NAME</b><span>Keytrail Gallery · value view</span></div></div>
+  <h1>HEADLINE LINE ONE<br>HEADLINE LINE TWO.</h1>
+  <p class="sub">WHAT YOU DO, THEN WHAT IT SHOWS YOU, IN ONE OR TWO SENTENCES.</p>
+</div>
+
+<!-- 2. Keytrail's window, panned off the right edge and the bottom: the real screen the plugin lives in. -->
+<div class="win">
+  <div class="title"><span class="light"></span><span class="light"></span><span class="light"></span><span class="tab"><span class="dot" style="background:#6b5bd6"></span>TABLE</span></div>
+  <div class="bar"><span class="q mono">WHERE A_FILTER_THAT_FITS_THE_TABLE</span></div>
+  <table>
+    <thead><tr><th>id</th><th>COLUMN</th><th>THE_COLUMN</th><th>COLUMN</th></tr></thead>
+    <tbody>
+      <!-- 10 to 12 rows, so the table runs off the bottom. The one clicked carries class="on" and its cell "picked". -->
+      <tr><td class="n">1</td><td>VALUE</td><td class="m">VALUE</td><td class="m">VALUE</td></tr>
+      <tr class="on"><td class="n">2</td><td>VALUE</td><td class="m picked">THE VALUE CLICKED</td><td class="m">VALUE</td></tr>
+      <tr><td class="n">3</td><td>VALUE</td><td class="m">VALUE</td><td class="m">VALUE</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 3. The payoff: what the plugin shows, as a floating card anchored to what was clicked. It stays whole in frame. -->
+<div class="card caret" id="card">
+  <div class="card-head"><span class="av"></span><div><div class="mono" style="font-weight:500">THE_COLUMN</div><div class="quiet" style="font-size:11.5px">TABLE · row 2</div></div></div>
+  <div class="card-tabs"><span class="on"><img src="ICON.svg" alt="">NAME</span><span>Value</span></div>
+  <div class="card-body">
+    <!-- What the plugin really shows for this value: its words, its layout. Three to six real strings. -->
+  </div>
+</div>
+
+<!-- 4. Marks and pointer, placed from where things are (shot.js). 1 = what you do, 2 = what you get. -->
+<script>
+  const cell = box('.picked')
+  anchor('#card', cell, { dx: 40, dy: 10 })
+  pointer(cell.left + 120, cell.top + cell.height / 2 - 4)
+  step(1, cell.left - 12, cell.top - 14)
+  const c = box('#card'); step(2, c.right - 14, c.top - 12)
+</script>
+</body></html>

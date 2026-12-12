@@ -1,0 +1,85 @@
+/*
+ * The listing shot: a store-style picture of a plugin in use, 1200 × 640 (drawn at 2x).
+ * A wallpaper, the plugin's mark and a two-line headline on the left, and Keytrail's window panned off to the right
+ * with the thing the plugin does open in a floating card. See SKILL.md for the rules.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* { box-sizing: border-box; }
+:root {
+  /* The wallpaper: three soft washes over a pale ground. Pick one family per plugin (see SKILL.md, Wallpapers). */
+  --wash-a: #f2b48a;   /* bottom right */
+  --wash-b: #b9c7f2;   /* top */
+  --wash-c: #c9b6ea;   /* bottom left */
+  --ground-1: #eef0f7;
+  --ground-2: #f3ece8;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --ink-3: #a1a1aa;
+  --line: #e4e4e7;
+  --line-soft: #f0f0f1;
+}
+body {
+  margin: 0; width: 1200px; height: 640px; overflow: hidden; position: relative;
+  font: 13px/1.45 Inter, system-ui, sans-serif; color: var(--ink);
+  background:
+    radial-gradient(900px 520px at 88% 112%, var(--wash-a) 0%, transparent 62%),
+    radial-gradient(760px 560px at 62% -18%, var(--wash-b) 0%, transparent 64%),
+    radial-gradient(640px 520px at 6% 96%, var(--wash-c) 0%, transparent 66%),
+    linear-gradient(160deg, var(--ground-1) 0%, var(--ground-2) 100%);
+}
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.quiet { color: var(--ink-3); }
+
+/* ── The copy on the left ─────────────────────────────────────────────── */
+.copy { position: absolute; left: 64px; top: 0; bottom: 0; width: 340px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(40,30,80,.18)); }
+.brand b { display: block; font: 600 15px Inter; }
+.brand span { font-size: 12px; color: var(--ink-2); }
+h1 { margin: 0; font: 600 36px/1.1 Inter; letter-spacing: -0.03em; color: #111114; }
+.sub { margin: 0; font-size: 15px; line-height: 1.5; color: #3f3f46; }
+
+/* ── The window, panned off the right edge ───────────────────────────── */
+.win { position: absolute; left: 440px; top: 46px; width: 980px; height: 640px; background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 70px -20px rgba(40,30,80,.38), 0 10px 24px -12px rgba(0,0,0,.18); }
+.title { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f4f4f1; border-bottom: 1px solid #e7e7e3; }
+.light { width: 12px; height: 12px; border-radius: 50%; }
+.light:nth-child(1) { background: #ff5f57; } .light:nth-child(2) { background: #febc2e; } .light:nth-child(3) { background: #28c840; }
+.tab { margin-left: 18px; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 7px; font-weight: 500; font-size: 12.5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.bar { height: 46px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+.q { flex: 1; height: 28px; border: 1px solid var(--line); border-radius: 7px; display: flex; align-items: center; padding: 0 10px; color: var(--ink-3); font-size: 12px; }
+
+/* A table, as Keytrail draws one. */
+table { border-collapse: collapse; font-size: 12.5px; }
+.win table { width: 100%; }
+th { text-align: left; font: 500 11px 'JetBrains Mono', monospace; color: #71717a; text-transform: uppercase; letter-spacing: .05em; padding: 9px 14px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line-soft); background: #fafaf9; }
+td { padding: 9px 14px; border-bottom: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); white-space: nowrap; }
+td.n { color: #3b6fd8; text-align: right; font-family: 'JetBrains Mono', monospace; }
+td.m { font-family: 'JetBrains Mono', monospace; color: var(--ink-2); }
+tr.on td { background: #f4f7fd; }
+.picked { outline: 2px solid var(--ink); outline-offset: -2px; background: #fff !important; color: var(--ink); }
+.ph { display: inline-block; height: 7px; border-radius: 4px; background: #ececea; vertical-align: middle; }
+
+/* ── The floating card: what the plugin shows ────────────────────────── */
+.card { position: absolute; width: 392px; background: #fff; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 28px 60px -18px rgba(40,30,80,.42), 0 8px 18px -8px rgba(0,0,0,.18); }
+.card.caret::before { content: ''; position: absolute; top: -6px; left: var(--caret, 64px); width: 12px; height: 12px; background: #fff; transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(0,0,0,.09); }
+.card-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #ececea; }
+.card-tabs { height: 36px; display: flex; gap: 16px; align-items: stretch; padding: 0 14px; border-bottom: 1px solid #ececea; font-size: 12.5px; }
+.card-tabs span { display: flex; align-items: center; gap: 6px; border-bottom: 1.5px solid transparent; color: var(--ink-3); }
+.card-tabs .on { border-color: var(--ink); color: var(--ink); font-weight: 500; }
+.card-tabs img { width: 15px; height: 15px; }
+.card-body { padding: 12px 16px 14px; }
+.card h4 { margin: 12px 0 6px; font: 500 10.5px Inter; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.card dl { display: grid; grid-template-columns: 84px 1fr; gap: 5px 12px; margin: 0; }
+.card dt { color: var(--ink-3); }
+.card dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+.btn { font-size: 12px; border: 1px solid var(--line); border-radius: 7px; padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px; background: #fff; }
+.btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #c8b8e8, #e8a15a); flex: none; }
+
+/* ── Step marks and the pointer, placed by place() from what they point at ── */
+.step { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #fff; border: 1px solid #d4d4d8; border-bottom-width: 2px; display: flex; align-items: center; justify-content: center; font: 600 12px Inter; color: var(--ink); box-shadow: 0 4px 12px rgba(40,30,80,.18); z-index: 5; }
+.pointer { position: absolute; width: 22px; height: 26px; z-index: 6; }

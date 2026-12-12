@@ -51,5 +51,10 @@ A keycap: a white key with one lit part in the plugin's colour, on a 64 × 64 vi
 y 13–47, lines `#3f3f46` at 2.6 wide with round ends, three or four shapes so it still reads at 20 px. No letters and
 no brand logos (a product's mark may appear inside the drawn screen of the picture, at the size the app shows it).
 
-Colour families in use: Dusk (JWT), Rose (Timestamps), Lagoon teal (Map, Map view). Keytrail's repository has the full
-recipe as the `listing-shot` skill.
+Colour families in use: Dusk (JWT, the Gallery picture), Rose (Timestamps), Lagoon teal (Map, Map view).
+
+## The listing-shot skill
+
+The full recipe (layout rules, wallpapers, the keycap, the frame checks, and a renderer) is in
+[.claude/skills/listing-shot](../.claude/skills/listing-shot/SKILL.md). Claude Code picks it up in this repository: ask
+for "a listing picture for plugins/x" or "an icon for the plugin". Read by hand, it's the same checklist.

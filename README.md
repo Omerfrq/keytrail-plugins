@@ -59,6 +59,7 @@ plugins/<name>/
   icon.svg               its mark, a keycap on a 64 × 64 view box; drawn as a picture, so scripts in it never run
   view.html, …           the plugin's files (at most 50 files and 1 MB, listing files aside)
 docs/                    how to write a plugin and its listing; gallery.html / gallery.webp is the picture above
+.claude/skills/          listing-shot: the recipe and renderer for listing pictures and keycap icons
 withdrawn.json           [{ "id": "keytrail.x", "versions": ["1.1.0"] | "all", "reason": "a sentence" }]
 scripts/build-index.mjs  builds and signs index.json (run by CI)
 scripts/preview.mjs      draws each preview.html into preview.webp and preview.png (Playwright, 2x)
