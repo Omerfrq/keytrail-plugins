@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "010ef1cfb74027abe012b1ad00cbd1746dba9e5e",
-  "updated": "2026-12-12T00:09:09.816Z",
+  "commit": "0d455aea743865938e9287d37b540400f3e42615",
+  "updated": "2026-12-12T00:20:30.173Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
@@ -119,7 +119,7 @@
       "version": "1.0.0",
       "kind": "result-view",
       "summary": "Every row on show, on a world map",
-      "description": "Adds Map view beside Table and JSON in a database tab: every row on show goes on a world map, placed by a PostGIS geometry or geography column, WKT, GeoJSON, a \"lat, lng\" column, or a latitude and a longitude column. Close places are grouped with their counts and split as you zoom in; a click on a point shows its row, and Show row picks it in the table. It follows the query bar, so a filter narrows the map. The map is Natural Earth's, bundled in the plugin, so nothing about your rows is sent anywhere.",
+      "description": "Adds Map view beside Table and JSON in a database tab: every row on show goes on a world map, placed by a PostGIS geometry or geography column, WKT, GeoJSON, a \"lat, lng\" column, or a latitude and a longitude column. Each row is a pill with its price or name (a dot where pills would overlap, until you zoom in), and many rows are grouped with their counts. A click opens the row's card, and Show row picks it in the table. The map has country and city names, and follows the query bar, so a filter narrows it. Natural Earth's 1:50m map is bundled in the plugin, so nothing about your rows is sent anywhere.",
       "keytrail": "1.3.0",
       "for": [],
       "internet": [],
@@ -160,7 +160,7 @@
       ],
       "picture": {
         "file": "preview.webp",
-        "sha256": "69275ba28e9748e98632a811f7a8f00340b5dd1b729fcccfa80a5a840b07fe4f"
+        "sha256": "98b376d507be36f266026b220a73db1cfc3c1aa2aec15b90d37d7c7132e24038"
       },
       "icon": {
         "file": "icon.svg",
@@ -169,18 +169,19 @@
       "source": "https://github.com/Omerfrq/keytrail-plugins/tree/main/plugins/map-view",
       "path": "plugins/map-view",
       "files": {
-        "LICENSES.txt": "a8ac03985c3150c5d5409d358c1232a12a2785052286a04ed21c81e0b481eedc",
-        "keytrail-plugin.json": "b9cc8d88f5da6cd4b5de3162cc3ff8e88e29ce3fdf1120a0c508883995e324b9",
+        "LICENSES.txt": "cde63d7e8d92409f5387705f941aef1fb6699386ba559b05440164cc0ec5fa17",
+        "keytrail-plugin.json": "adde1fbb59458b776ec66c2b36fde4fe5600247289f25adc1e2390ab1d145c80",
         "leaflet.css": "5e1085004f5071246f5054851313e20c49c02ed8f0e6bdfe5cc3bfcad1ff89bd",
         "leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+        "places.js": "b708955d2e2a8a870e3e0ded3d095a8018150112a33e6a1bef0f0490d3fcc6fc",
         "setup.js": "ab12a6d32d20451bfa31473f1796e21e152d6f2c44c4a794fa2ce9b715a41e84",
         "topojson.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
-        "view.css": "b6a74611986fbc963c92dfe76ad01189920921cdec43fc08ca56919f172a446f",
-        "view.html": "11f9552f2fdafe32af6d5cdc8b38337d10f0b8e972d6b868829d860267a2164f",
-        "view.js": "fb436501f750cf24e2e272013042bd535c8d91365b0cc4cb0c5e2c9e04b169db",
-        "world.js": "01cee712bf12c3ae0a069b0cfaa4adc7d565944ec042ee9180fcd1a261a1520a"
+        "view.css": "a15d7ec0242365a3c2a486497b89b52b6357d2e428f1d9864c737e85c37e124f",
+        "view.html": "ce47b0d5d7493721d81326285ccc694c8e204d8c1cdc1e0cf084fc8ff8b6c5b0",
+        "view.js": "aef46a53a5dfd14dfbde339bb84d2e2c58e13573437303231ad8247bdd1657b1",
+        "world.js": "eca80803c477e5624e622d08a95581c04d60a4bfabc7d7e38375ea1b56c6d704"
       },
-      "size": 321241
+      "size": 474873
     },
     {
       "id": "keytrail.timestamps",
