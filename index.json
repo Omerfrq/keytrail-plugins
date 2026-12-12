@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "9c721780779329884bdb83975f3d01f34a1311fb",
-  "updated": "2026-12-11T23:59:15.388Z",
+  "commit": "010ef1cfb74027abe012b1ad00cbd1746dba9e5e",
+  "updated": "2026-12-12T00:09:09.816Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
@@ -160,7 +160,7 @@
       ],
       "picture": {
         "file": "preview.webp",
-        "sha256": "68af4743b46dc27cb3948f2be991674e3357194a6651131afb82f2aaa1709b30"
+        "sha256": "69275ba28e9748e98632a811f7a8f00340b5dd1b729fcccfa80a5a840b07fe4f"
       },
       "icon": {
         "file": "icon.svg",
@@ -173,14 +173,14 @@
         "keytrail-plugin.json": "b9cc8d88f5da6cd4b5de3162cc3ff8e88e29ce3fdf1120a0c508883995e324b9",
         "leaflet.css": "5e1085004f5071246f5054851313e20c49c02ed8f0e6bdfe5cc3bfcad1ff89bd",
         "leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
-        "setup.js": "288d248f2858d0b88dd5b13ed58aca98abeacc984a9bb45ce0c0d2d43c77d081",
+        "setup.js": "ab12a6d32d20451bfa31473f1796e21e152d6f2c44c4a794fa2ce9b715a41e84",
         "topojson.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
-        "view.css": "fab282862d789a5801efb61e4798eb9c0d697f659760927f4d28a7b8c5097433",
+        "view.css": "b6a74611986fbc963c92dfe76ad01189920921cdec43fc08ca56919f172a446f",
         "view.html": "11f9552f2fdafe32af6d5cdc8b38337d10f0b8e972d6b868829d860267a2164f",
-        "view.js": "1549f186907e09c8e3567d1c7eb723dfe2ffa2942a1e496355789ce840c2d4b2",
+        "view.js": "fb436501f750cf24e2e272013042bd535c8d91365b0cc4cb0c5e2c9e04b169db",
         "world.js": "01cee712bf12c3ae0a069b0cfaa4adc7d565944ec042ee9180fcd1a261a1520a"
       },
-      "size": 316379
+      "size": 321241
     },
     {
       "id": "keytrail.timestamps",
