@@ -1,7 +1,7 @@
 {
   "id": "keytrail.map-view",
   "name": "Map view",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "result-view",
   "description": "Puts every row on show on a world map, beside Table and JSON: PostGIS geometry and geography, WKT, GeoJSON, a \"lat, lng\" column, or a latitude and a longitude column. Close places are grouped with their counts. The map is bundled, so nothing is sent anywhere.",
   "shows": {
@@ -24,6 +24,9 @@
       "latitude",
       "*_lat",
       "*_latitude",
+      "*.lat",
+      "*.latitude",
+      "*latitude",
       "location",
       "*_location",
       "geo",

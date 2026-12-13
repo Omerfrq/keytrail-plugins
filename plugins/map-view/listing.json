@@ -5,7 +5,7 @@
   "keytrail": "1.3.0",
   "license": "Apache-2.0",
   "updated": "2026-12-11",
-  "whatsNew": "First version",
+  "whatsNew": "Reads a latitude and a longitude kept inside another field, like MongoDB’s location.latitude and location.longitude, and camelCase names such as pickupLat.",
   "howTo": [
     "Open a table with a geometry, coordinates, or latitude and longitude columns.",
     "Click Map view at the top right, beside Table and JSON.",

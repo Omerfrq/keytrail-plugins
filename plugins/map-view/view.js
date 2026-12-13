@@ -262,8 +262,10 @@ function read(raw, settings) {
 
 // ── Which columns hold the place ────────────────────────────────────────────────────────────────────────────────
 
-const LAT_RE = /^(lat|latitude|.*[_ ]lat|.*[_ ]latitude)$/i
-const LNG_RE = /^(lng|lon|long|longitude|.*[_ ](lng|lon|long|longitude))$/i
+// The last part of the name: lat, location.latitude (MongoDB's nested fields), geo_lat, pickup-lng, or camelCase
+// (geoLat, pickupLongitude).
+const LAT_RE = { test: (n) => /(^|[._ -])(lat|latitude)$/i.test(n) || /[a-z0-9](Lat|Latitude|LAT|LATITUDE)$/.test(n) }
+const LNG_RE = { test: (n) => /(^|[._ -])(lng|lon|long|longitude)$/i.test(n) || /[a-z0-9](Lng|Lon|Long|Longitude|LNG|LON|LONGITUDE)$/.test(n) }
 const stem = (name) => name.toLowerCase().replace(/(latitude|longitude|lat|lng|lon|long)$/, '')
 
 /** The ways these rows can be placed: a column that reads as places, or a latitude column with its longitude. */
