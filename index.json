@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "commit": "a4d56ee762f82d7516926920703a2249676df103",
-  "updated": "2026-12-13T17:34:48.962Z",
+  "commit": "711855379e3010affc2829cf5ebacbeda73715da",
+  "updated": "2026-12-15T23:57:55.665Z",
   "plugins": [
     {
       "id": "keytrail.jwt",
