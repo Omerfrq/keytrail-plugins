@@ -58,6 +58,8 @@ export function buildIndex(root, { commit, updated = new Date().toISOString() })
       keytrail: listing.keytrail,
       for: listing.for ?? [],
       internet: manifest.internet ?? [],
+      // What a value view is handed besides the value: the label says so, and Keytrail asks again before a site gets more.
+      ...(manifest.sees === 'row' ? { sees: 'row' } : {}),
       shows: manifest.shows,
       updated: listing.updated,
       license: listing.license,
